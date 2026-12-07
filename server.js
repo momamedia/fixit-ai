@@ -991,7 +991,13 @@ const server = http.createServer(async (req, res) => {
         }
       }
       try {
-        const number = await getDniNumber(service, visitorId);
+        // Serve this service's fixed 800Calls number directly. DNI minting is
+        // disabled in Lead Router, so we hand out the stable business number
+        // instead of trying to mint a fresh visitor number.
+        const staticPhone = SERVICE_PHONES[service];
+        const number = staticPhone
+          ? { e164: staticPhone.e164, display: staticPhone.display, impressionId: null }
+          : await getDniNumber(service, visitorId);
         if (!number) {
           addSecurityHeaders(res);
           res.writeHead(502, { 'Content-Type': 'application/json' });
