@@ -212,22 +212,22 @@ const BUSINESS = { name: 'Top Shield Home Services' };
 
 // Direct call numbers by matched service (used in chat replies and "Who to call" cards).
 const SERVICE_PHONES = {
-  'Window Installation':      { e164: '+12137875602', display: '(213) 787-5602' },
-  'HVAC Installation':        { e164: '+12136523458', display: '(213) 652-3458' },
-  'Plumbing':                 { e164: '+12136527656', display: '(213) 652-7656' },
-  'Roofing':                  { e164: '+12136522493', display: '(213) 652-2493' },
-  'Appliance Repair':         { e164: '+12137871823', display: '(213) 787-1823' },
-  'Gutter Services':          { e164: '+12024746791', display: '(202) 474-6791' },
+  'Window Installation':      { e164: '+17382011053', display: '(738) 201-1053' },
+  'HVAC Installation':        { e164: '+17382011059', display: '(738) 201-1059' },
+  'Plumbing':                 { e164: '+17382011054', display: '(738) 201-1054' },
+  'Roofing':                  { e164: '+12139658196', display: '(213) 965-8196' },
+  'Appliance Repair':         { e164: '+17382011063', display: '(738) 201-1063' },
+  'Gutter Services':          { e164: '+12136522493', display: '(213) 652-2493' },
   'Mold Removal':             { e164: '+12139711121', display: '(213) 971-1121' },
-  'Water Damage Restoration': { e164: '+12139356658', display: '(213) 935-6658' },
-  'Pest Control':             { e164: '+12139356917', display: '(213) 935-6917' },
+  'Water Damage Restoration': { e164: '+12134167290', display: '(213) 416-7290' },
+  'Pest Control':             { e164: '+12139356658', display: '(213) 935-6658' },
   'Dumpster Rental':          { e164: '+17382011019', display: '(738) 201-1019' },
-  'Electrical & Panels':      { e164: '+17382011020', display: '(738) 201-1020' },
-  'Garage Door Repair':       { e164: '+17382011021', display: '(738) 201-1021' },
+  'Electrical & Panels':      { e164: '+12139356917', display: '(213) 935-6917' },
+  'Garage Door Repair':       { e164: '+17382011020', display: '(738) 201-1020' },
   'Handyman':                 { e164: '+17382011022', display: '(738) 201-1022' },
-  'Locksmith':                { e164: '+17382011023', display: '(738) 201-1023' },
-  'Portable Toilet':          { e164: '+17382011025', display: '(738) 201-1025' },
-  'Siding':                   { e164: '+17382011026', display: '(738) 201-1026' },
+  'Locksmith':                { e164: '+17382011021', display: '(738) 201-1021' },
+  'Portable Toilet':          { e164: '+17382011023', display: '(738) 201-1023' },
+  'Siding':                   { e164: '+17382011025', display: '(738) 201-1025' },
 };
 
 function getServicePhone(service) {
