@@ -163,32 +163,11 @@ const SERVICES = [
     affects: ['Category of water - clean, grey or black water changes the process', 'Square footage affected', 'How long the water sat before extraction', 'Whether insurance is covering the claim'],
   },
   {
-    slug: 'mold-removal', name: 'Mold Removal', h1: 'Mold Remediation', short: 'Mold remediation',
-    unit: 'hour', unitPlural: 'hours', rate: 100, low: 85, high: 160, min: 250, defQty: 4,
-    guide: 'mold-removal',
-    jobs: [['Small area (under 10 sq ft)', 500, 1500], ['Medium area (10-100 sq ft)', 1500, 4000], ['Large area (100+ sq ft)', 4000, 10000], ['Attic or crawlspace', 2000, 6000], ['Air quality testing', 300, 800]],
-    affects: ['Size of the affected area', 'Where the mold is - attics and crawlspaces cost more', 'Whether the moisture source has been fixed', 'Whether containment and negative air machines are needed'],
-  },
-  {
     slug: 'appliance-repair', name: 'Appliance Repair', h1: 'Appliance Repair', short: 'Appliance repair',
     unit: 'hour', unitPlural: 'hours', rate: 95, low: 80, high: 150, min: 100, defQty: 1,
     guide: 'appliance-repair',
     jobs: [['Refrigerator repair', 150, 450], ['Washing machine repair', 150, 400], ['Dryer repair', 150, 400], ['Dishwasher repair', 150, 350], ['Oven or range repair', 150, 450]],
     affects: ['Brand - premium brands carry higher parts costs', 'Age of the appliance and parts availability', 'Whether the unit is gas or electric', 'Whether the diagnostic fee is waived on repair'],
-  },
-  {
-    slug: 'handyman', name: 'Handyman', h1: 'a Handyman', short: 'Handyman service',
-    unit: 'hour', unitPlural: 'hours', rate: 75, low: 60, high: 120, min: 75, defQty: 2,
-    guide: null,
-    jobs: [['Furniture assembly', 75, 250], ['Drywall patching', 150, 450], ['Interior painting (one room)', 250, 700], ['TV mounting', 100, 300], ['Deck repair', 300, 1200]],
-    affects: ['Whether the work needs a licensed trade', 'Number of small tasks bundled into one visit', 'Materials you supply versus the handyman supplies', 'Minimum visit charges'],
-  },
-  {
-    slug: 'dumpster-rental', name: 'Dumpster Rental', h1: 'Dumpster Rental', short: 'Dumpster rental',
-    unit: 'day', unitPlural: 'days', rate: 55, low: 45, high: 90, min: 250, defQty: 7,
-    guide: null,
-    jobs: [['10-yard dumpster (one week)', 300, 500], ['20-yard dumpster (one week)', 400, 650], ['30-yard dumpster (one week)', 500, 800], ['40-yard dumpster (one week)', 600, 950], ['Extra weight overage (per ton)', 50, 120]],
-    affects: ['Dumpster size and rental length', 'Weight limits - heavy debris like concrete costs more', 'Delivery distance and permit needs', 'Whether hazardous or restricted items are included'],
   },
   {
     slug: 'portable-toilet-rental', name: 'Portable Toilet Rental', h1: 'Portable Toilet Rental', short: 'Portable toilet rental',
@@ -346,7 +325,7 @@ function renderCostPage(service, city) {
     '@context': 'https://schema.org', '@type': 'Service',
     name: `${service.name} in ${city.name}, ${city.st}`,
     serviceType: service.name,
-    provider: { '@type': 'HomeAndConstructionBusiness', name: 'Top Shield Home Services', telephone: '+12136523458', url: BASE + '/' },
+    provider: { '@type': 'HomeAndConstructionBusiness', name: 'Top Shield Home Services', telephone: '+12139658196', url: BASE + '/' },
     areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: city.st } },
     offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: Math.round(rate), priceCurrency: 'USD', unitText: service.unit } },
   };

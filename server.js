@@ -81,13 +81,10 @@ const SERVICE_DNI_SPEC = {
   'Roofing':                  'b86c909a-1ace-4dd9-9b0a-ac875b4cac26',
   'Appliance Repair':         'eb40a024-2df5-4485-9163-7589269b49ea',
   'Gutter Services':          'b4a9e675-9512-459b-9835-3b5a04c277d6',
-  'Mold Removal':             'd7b116cf-6413-4cff-a2aa-96d9dd8c7ce5',
   'Water Damage Restoration': '2341c2b1-3ae5-478f-84bc-96d7aa4f8330',
   'Pest Control':             '448ad36a-569a-4c54-8d25-7f38036dc66b',
-  'Dumpster Rental':          'ab2ba647-777f-46d4-8304-93bf1defc596',
   'Electrical & Panels':      '1a1c9ab8-f4c7-4f80-8056-69fff14baea2',
   'Garage Door Repair':       'e9bec8fa-17a2-44bd-82d7-e2e20fd21790',
-  'Handyman':                 '0b1d3b0b-6798-4eeb-9c1a-de5da39e1009',
   'Locksmith':                '34dfe33a-6f28-4206-8569-38c0abc43cd4',
   'Portable Toilet':          '6afb96ec-6904-4047-95fb-6c84c0e2377c',
   'Siding':                   '526722e5-e322-4a7b-9d2e-b64f897acab9',
@@ -103,13 +100,10 @@ const SERVICE_RTB_CAMPAIGN = {
   'Roofing':                  '0e06bbab-aa7d-407a-9492-8f868380a0aa',
   'Appliance Repair':         '11436e3b-d50a-4b50-a405-76d7e581e508',
   'Gutter Services':          '640d8cd5-36a5-4f48-860d-8612843793c6',
-  'Mold Removal':             'c1679f85-59e5-4c5b-98dd-3dae27ca1e03',
   'Water Damage Restoration': 'a34646c7-7ce6-4e08-a541-b93b86371e2f',
   'Pest Control':             '4395445d-259b-4179-8ced-0f2cd8786c49',
-  'Dumpster Rental':          'b6c4228e-a9a3-4095-8c4d-cc0fd4c383c3',
   'Electrical & Panels':      'f2d31840-6e27-4599-a442-d9d1267841d8',
   'Garage Door Repair':       '4481916f-e85d-4579-90ca-3f00c5e31dea',
-  'Handyman':                 '5e1c3979-404a-488c-86d1-ae8298280e70',
   'Locksmith':                'b9514608-a912-4986-a68b-14391f8d4f0a',
   'Portable Toilet':          '6e16396b-58a8-4fa8-9da9-52b9789e67c1',
   'Siding':                   'a2589ba9-bb7b-45b0-bd25-80260123dd13',
@@ -218,13 +212,10 @@ const SERVICE_PHONES = {
   'Roofing':                  { e164: '+12139658196', display: '(213) 965-8196' },
   'Appliance Repair':         { e164: '+17382011063', display: '(738) 201-1063' },
   'Gutter Services':          { e164: '+12136522493', display: '(213) 652-2493' },
-  'Mold Removal':             { e164: '+12139711121', display: '(213) 971-1121' },
   'Water Damage Restoration': { e164: '+12134167290', display: '(213) 416-7290' },
   'Pest Control':             { e164: '+12139356658', display: '(213) 935-6658' },
-  'Dumpster Rental':          { e164: '+17382011019', display: '(738) 201-1019' },
   'Electrical & Panels':      { e164: '+12139356917', display: '(213) 935-6917' },
   'Garage Door Repair':       { e164: '+17382011020', display: '(738) 201-1020' },
-  'Handyman':                 { e164: '+17382011022', display: '(738) 201-1022' },
   'Locksmith':                { e164: '+17382011021', display: '(738) 201-1021' },
   'Portable Toilet':          { e164: '+17382011023', display: '(738) 201-1023' },
   'Siding':                   { e164: '+17382011025', display: '(738) 201-1025' },
@@ -238,7 +229,6 @@ function getServicePhone(service) {
 // Services the assistant knows about (used for the prompt + fallback triage).
 // ---------------------------------------------------------------------------
 const SERVICES = [
-  ['Mold Removal', ['mold', 'mildew', 'black mold', 'mold removal', 'mold remediation']],
   ['Pest Control', ['pest', 'pests', 'rodent', 'rats', 'mice', 'mouse', 'ants', 'ant infestation', 'roaches', 'cockroach', 'termites', 'termite', 'bed bugs', 'bedbug', 'wasps', 'spiders', 'exterminator', 'infestation']],
   ['Water Damage Restoration', ['water damage', 'flood', 'flooded', 'pipe burst', 'burst pipe', 'sewage', 'sewage backup']],
   ['Plumbing', ['plumb', 'pipe', 'faucet', 'drain', 'clog', 'toilet running', 'sewer', 'water heater', 'water leak']],
@@ -462,10 +452,8 @@ const PROAXIS_VERTICALS = {
   'HVAC Installation':        { vertical: 'hvac',             campaignKey: 'hvac' },
   'Window Installation':      { vertical: 'windows',          campaignKey: 'windows' },
   'Appliance Repair':         { vertical: 'appliance_repair', campaignKey: 'appliance_repair' },
-  'Dumpster Rental':          { vertical: 'dumpster',          campaignKey: 'dumpster' },
   'Electrical & Panels':      { vertical: 'electrical',        campaignKey: 'electrical' },
   'Garage Door Repair':       { vertical: 'garage_door',       campaignKey: 'garage_door' },
-  'Handyman':                 { vertical: 'handyman',           campaignKey: 'handyman' },
   'Locksmith':                { vertical: 'locksmith',          campaignKey: 'locksmith' },
   'Siding':                   { vertical: 'siding',             campaignKey: 'siding' },
   'Portable Toilet':          { vertical: 'portable_toilet',    campaignKey: 'portable_toilet' },
@@ -601,7 +589,9 @@ ONLY AFTER all four pieces are in hand:
   page. Do NOT spell out or type any phone number yourself — the card provides it.
 
 Other rules:
-- Pick the RIGHT service. A leaking roof, missing shingles, or roof damage is **Roofing** (not Water Damage Restoration), even if water is coming inside. **Water Damage Restoration** is for flooding, burst pipes, sewage, or mold/water cleanup inside the home. A water heater or pipe leak is **Plumbing**. Mold/mildew growth or mold cleanup is **Mold Removal**. Pests, rodents, or insects are **Pest Control**. When in doubt, match the thing that needs to be repaired.
+- Pick the RIGHT service. A leaking roof, missing shingles, or roof damage is **Roofing** (not Water Damage Restoration), even if water is coming inside. **Water Damage Restoration** is for flooding, burst pipes, sewage, or water cleanup inside the home. A water heater or pipe leak is **Plumbing**. Pests, rodents, or insects are **Pest Control**. When in doubt, match the thing that needs to be repaired.
+- We do NOT take mold removal, dumpster rental, or handyman work. Never offer those services and never give a number for them.
+- If a matched service is not in the call-number list, never give a number. Say a Top Shield coordinator will follow up on the number the visitor gave.
 - Do NOT ask for information the visitor has already provided. If they gave their name, ZIP, or phone/email at any point (even a short answer like just "Dave"), record it in "lead" and move to the next missing piece — never ask for it again.
 - If the visitor volunteers several answers at once, you may skip ahead — but still confirm
   each piece and still show the summary before revealing the number.
