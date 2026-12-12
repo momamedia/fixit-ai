@@ -243,7 +243,6 @@ const SERVICES = [
   ['Water Damage Restoration', ['water damage', 'flood', 'flooded', 'pipe burst', 'burst pipe', 'sewage', 'sewage backup']],
   ['Plumbing', ['plumb', 'pipe', 'faucet', 'drain', 'clog', 'toilet running', 'sewer', 'water heater', 'water leak']],
   ['Roofing', ['roof', 'shingle', 'shingles']],
-  ['Gutter Services', ['gutter', 'gutters', 'downspout']],
   ['Window Installation', ['window', 'windows', 'impact windows', 'window replacement', 'new windows', 'window install', 'broken window']],
   ['HVAC Installation', ['hvac', 'heating', 'cooling', 'furnace', 'ac', 'air condition', 'air conditioner', 'heater', 'thermostat', 'duct']],
   ['Electrical & Panels', ['electrical', 'electrician', 'breaker', 'panel', 'wiring', 'outlet', 'ev charger', 'light switch']],
@@ -258,8 +257,6 @@ const SERVICES = [
   ['Painting', ['paint', 'paint', 'wall color', 'repaint']],
   ['Flooring', ['floor', 'hardwood', 'laminate', 'vinyl', 'carpet install']],
   ['Foundation & Concrete', ['foundation', 'concrete', 'driveway', 'crack', 'settling']],
-  ['Dumpster Rental', ['dumpster', 'dumpsters', 'junk removal', 'junk', 'debris', 'roll-off', 'rolloff', 'waste removal', 'haul away', 'trash removal', 'container']],
-  ['Handyman', ['handyman', 'odd job', 'odd jobs', 'small repair', 'hang a tv', 'hang tv', 'furniture assembly', 'minor repair', 'general repair', 'around the house']],
   ['Portable Toilet', ['portable toilet', 'porta potty', 'porta-potty', 'restroom rental', 'toilet rental', 'event restroom', 'portable restroom']],
   ['Siding', ['siding', 'vinyl siding', 'exterior wall', 'cladding', 'soffit', 'fascia']],
 ];
@@ -291,10 +288,9 @@ const NOT_A_NAME = new Set([
 
 function classifyByKeywords(text) {
   const t = text.toLowerCase();
-  // Strong, specific overrides: a leaking/broken roof or gutter is that trade,
-  // not "water damage" or mold cleanup, even if water is coming in.
+  // Strong, specific overrides: a leaking/broken roof is that trade, not
+  // "water damage" or mold cleanup, even if water is coming in.
   if (/\broof|\bshingle/.test(t)) return 'Roofing';
-  if (/\bgutter|\bdownspout/.test(t)) return 'Gutter Services';
   // Pick the category with the most keyword hits for a better guess.
   let best = null, bestCount = 0;
   for (const [name, kws] of SERVICES) {
@@ -605,7 +601,7 @@ ONLY AFTER all four pieces are in hand:
   page. Do NOT spell out or type any phone number yourself — the card provides it.
 
 Other rules:
-- Pick the RIGHT service. A leaking roof, missing shingles, or roof damage is **Roofing** (not Water Damage Restoration), even if water is coming inside. Clogged/broken gutters are **Gutter Services**. **Water Damage Restoration** is for flooding, burst pipes, sewage, or mold/water cleanup inside the home (not a roof/gutter issue). A water heater or pipe leak is **Plumbing**. Mold/mildew growth or mold cleanup is **Mold Removal**. Pests, rodents, or insects are **Pest Control**. When in doubt, match the thing that needs to be repaired.
+- Pick the RIGHT service. A leaking roof, missing shingles, or roof damage is **Roofing** (not Water Damage Restoration), even if water is coming inside. **Water Damage Restoration** is for flooding, burst pipes, sewage, or mold/water cleanup inside the home. A water heater or pipe leak is **Plumbing**. Mold/mildew growth or mold cleanup is **Mold Removal**. Pests, rodents, or insects are **Pest Control**. When in doubt, match the thing that needs to be repaired.
 - Do NOT ask for information the visitor has already provided. If they gave their name, ZIP, or phone/email at any point (even a short answer like just "Dave"), record it in "lead" and move to the next missing piece — never ask for it again.
 - If the visitor volunteers several answers at once, you may skip ahead — but still confirm
   each piece and still show the summary before revealing the number.
