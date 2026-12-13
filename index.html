@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Top Shield Home Services — Home Services Done Right</title>
-  <meta name="description" content="Top Shield Home Services connects you with trusted local pros for home repairs, remodeling, restoration and more. Chat with our AI to find the right service.">
+  <meta name="description" content="Top Shield Home Services connects you with trusted local pros for home repairs, remodeling, restoration and more. Choose a service and call directly.">
   <link rel="canonical" href="https://topshieldhome.com/">
   <meta name="robots" content="index, follow">
   <!-- Open Graph / social share -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Top Shield Home Services — Home Services Done Right">
-  <meta property="og:description" content="Chat with our AI to find the right local pro for your home repair, remodeling, restoration or service need.">
+  <meta property="og:description" content="Choose a service and call Top Shield Home Services directly.">
   <meta property="og:url" content="https://topshieldhome.com/">
   <meta property="og:site_name" content="Top Shield Home Services">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Top Shield Home Services — Home Services Done Right">
-  <meta name="twitter:description" content="Chat with our AI to find the right local pro for your home repair or service need.">
+  <meta name="twitter:description" content="Choose a service and call Top Shield Home Services directly.">
   <meta name="twitter:site" content="@TopShieldHS">
   <!-- Local business structured data -->
   <script type="application/ld+json">
@@ -141,6 +141,8 @@
     .svc.callable { position: relative; }
     .svc.callable::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--green); border-radius: var(--radius) var(--radius) 0 0; }
     .call-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 12px; font-weight: 700; color: #0b6b2f; background: rgba(52,199,89,.15); padding: 4px 11px; border-radius: 980px; }
+    .svc-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 18px; padding: 11px 16px; border-radius: 999px; background: var(--green); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 7px rgba(0,0,0,.10); }
+    .svc-call:hover { background: #2cb34e; color: #fff; text-decoration: none; }
 
     /* ===== Cost calculator ===== */
     .cost-calc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; background: #fff; border-radius: var(--radius); padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
@@ -269,28 +271,21 @@
     <div class="topbar-right">
       <a href="/cost/index.html" style="font-size:13px;color:var(--text-2);font-weight:500">Costs</a>
       <a href="/guides/index.html" style="font-size:13px;color:var(--text-2);font-weight:500">Guides</a>
-      <span class="online"><span class="dot"></span>AI Assistant</span>
-      <button class="btn-link" id="newChat">+ New chat</button>
+      <span class="online"><span class="dot"></span>Phone support</span>
+      <a class="btn-link" href="#services">Choose a service</a>
     </div>
   </header>
 
   <main>
-  <!-- Hero with the chat -->
+  <!-- Hero with direct service calls -->
   <section class="hero">
     <div class="hero-copy">
       <h1><span class="nowrap">Home services done <span class="hl">right</span>.</span><br>Fast and vetted.</h1>
-      <p class="lead">Top Shield Home Services connects you with trusted local professionals for repairs, remodeling, restoration, and more. Chat with our AI to get matched — no forms needed.</p>
+      <p class="lead">Choose the service you need below and call directly. Each service has its own phone line, so you can reach the right team without filling out a form or waiting for a chat.</p>
       <div class="hero-stats">
         <div class="stat"><div class="num">4.9★</div><div class="lbl">Average rating</div></div>
         <div class="stat"><div class="num">15k+</div><div class="lbl">Jobs completed</div></div>
         <div class="stat"><div class="num">30+</div><div class="lbl">Service categories</div></div>
-      </div>
-    </div>
-    <div class="chat-box" id="chat">
-      <div class="chat-msgs" id="chatBody"></div>
-      <div class="chat-composer">
-        <textarea id="chatText" rows="1" placeholder="Describe what you need…" autocomplete="off"></textarea>
-        <button class="chat-send" id="sendBtn" aria-label="Send">➤</button>
       </div>
     </div>
   </section>
@@ -300,21 +295,21 @@
     <div class="container">
       <div class="section-head">
         <h2>Popular home services</h2>
-        <p>Our full lineup of callable home services — everything we can connect you with right now.</p>
+        <p>Choose a service below and tap its number to call the right team.</p>
       </div>
       <div class="services-grid">
-        <div class="svc callable il garage"><div class="icon">🛠️</div><h3>Garage Door Repair</h3><p>Springs, openers, panels &amp; full replacements.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il water"><div class="icon">💧</div><h3>Water Damage Restoration</h3><span class="flag">24/7 emergency</span><p>Extraction, drying, mold prevention &amp; rebuild.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il locksmith"><div class="icon">🔐</div><h3>Locksmith</h3><p>Locks, keys, rekeying &amp; emergency access.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il hvac"><div class="icon">❄️</div><h3>HVAC Installation</h3><p>Heating &amp; cooling installs, repairs, ductwork.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il electrical"><div class="icon">⚡</div><h3>Electrical &amp; Panels</h3><p>Breaker replacement, wiring, EV chargers.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il windows"><div class="icon">🪟</div><h3>Window Installation</h3><p>New windows, replacement, impact glass.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il pest"><div class="icon">🐜</div><h3>Pest Control</h3><p>Rodents, insects, wildlife &amp; exclusion.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il roofing"><div class="icon">🏚️</div><h3>Roofing</h3><p>Repairs, replacement, shingles &amp; leaks.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il siding"><div class="icon">🧱</div><h3>Siding</h3><p>Vinyl, fiber-cement, repairs &amp; install.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il toilet"><div class="icon">🚽</div><h3>Portable Toilets</h3><p>Restroom rental for events &amp; sites.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il appliance"><div class="icon">🔌</div><h3>Appliance Repair</h3><p>Dishwasher, fridge, washer &amp; dryer.</p><span class="call-badge">📞 Call available</span></div>
-        <div class="svc callable il plumbing"><div class="icon">🚿</div><h3>Plumbing</h3><p>Leaks, drains, water heaters &amp; pipes.</p><span class="call-badge">📞 Call available</span></div>
+        <div class="svc callable il garage"><div class="icon">🛠️</div><h3>Garage Door Repair</h3><p>Springs, openers, panels &amp; full replacements.</p><a class="svc-call" href="tel:+17382011020" aria-label="Call Garage Door Repair at (738) 201-1020">📞 Call (738) 201-1020</a></div>
+        <div class="svc callable il water"><div class="icon">💧</div><h3>Water Damage Restoration</h3><span class="flag">24/7 emergency</span><p>Extraction, drying, mold prevention &amp; rebuild.</p><a class="svc-call" href="tel:+12134167290" aria-label="Call Water Damage Restoration at (213) 416-7290">📞 Call (213) 416-7290</a></div>
+        <div class="svc callable il locksmith"><div class="icon">🔐</div><h3>Locksmith</h3><p>Locks, keys, rekeying &amp; emergency access.</p><a class="svc-call" href="tel:+17382011021" aria-label="Call Locksmith at (738) 201-1021">📞 Call (738) 201-1021</a></div>
+        <div class="svc callable il hvac"><div class="icon">❄️</div><h3>HVAC Installation</h3><p>Heating &amp; cooling installs, repairs, ductwork.</p><a class="svc-call" href="tel:+17382011059" aria-label="Call HVAC Installation at (738) 201-1059">📞 Call (738) 201-1059</a></div>
+        <div class="svc callable il electrical"><div class="icon">⚡</div><h3>Electrical &amp; Panels</h3><p>Breaker replacement, wiring, EV chargers.</p><a class="svc-call" href="tel:+12139356917" aria-label="Call Electrical &amp; Panels at (213) 935-6917">📞 Call (213) 935-6917</a></div>
+        <div class="svc callable il windows"><div class="icon">🪟</div><h3>Window Installation</h3><p>New windows, replacement, impact glass.</p><a class="svc-call" href="tel:+17382011053" aria-label="Call Window Installation at (738) 201-1053">📞 Call (738) 201-1053</a></div>
+        <div class="svc callable il pest"><div class="icon">🐜</div><h3>Pest Control</h3><p>Rodents, insects, wildlife &amp; exclusion.</p><a class="svc-call" href="tel:+12139356658" aria-label="Call Pest Control at (213) 935-6658">📞 Call (213) 935-6658</a></div>
+        <div class="svc callable il roofing"><div class="icon">🏚️</div><h3>Roofing</h3><p>Repairs, replacement, shingles &amp; leaks.</p><a class="svc-call" href="tel:+12139658196" aria-label="Call Roofing at (213) 965-8196">📞 Call (213) 965-8196</a></div>
+        <div class="svc callable il siding"><div class="icon">🧱</div><h3>Siding</h3><p>Vinyl, fiber-cement, repairs &amp; install.</p><a class="svc-call" href="tel:+17382011025" aria-label="Call Siding at (738) 201-1025">📞 Call (738) 201-1025</a></div>
+        <div class="svc callable il toilet"><div class="icon">🚽</div><h3>Portable Toilets</h3><p>Restroom rental for events &amp; sites.</p><a class="svc-call" href="tel:+17382011023" aria-label="Call Portable Toilets at (738) 201-1023">📞 Call (738) 201-1023</a></div>
+        <div class="svc callable il appliance"><div class="icon">🔌</div><h3>Appliance Repair</h3><p>Dishwasher, fridge, washer &amp; dryer.</p><a class="svc-call" href="tel:+17382011063" aria-label="Call Appliance Repair at (738) 201-1063">📞 Call (738) 201-1063</a></div>
+        <div class="svc callable il plumbing"><div class="icon">🚿</div><h3>Plumbing</h3><p>Leaks, drains, water heaters &amp; pipes.</p><a class="svc-call" href="tel:+17382011054" aria-label="Call Plumbing at (738) 201-1054">📞 Call (738) 201-1054</a></div>
       </div>
     </div>
   </section>
@@ -425,7 +420,7 @@
         <p>From request to done, in three steps.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Tell us what you need</h3><p>Chat with our AI and describe your project or pick a service.</p></div>
+        <div class="step"><div class="n">1</div><h3>Choose your service</h3><p>Choose the service card that matches your project.</p></div>
         <div class="step"><div class="n">2</div><h3>Get matched &amp; quoted</h3><p>We connect you with a vetted local pro and get you a fast, free quote.</p></div>
         <div class="step"><div class="n">3</div><h3>Sit back &amp; relax</h3><p>Your pro handles the job. We're here if you need anything.</p></div>
       </div>
@@ -494,7 +489,7 @@
             <li><a href="#all-services">Cleaning</a></li>
             <li><a href="/guides/index.html">How-to Guides</a></li>
             <li><a href="/cost/index.html">Cost Guides</a></li>
-            <li><a href="#top">Talk to the AI</a></li>
+            <li><a href="#services">Call a service</a></li>
           </ul>
         </div>
         <div>
@@ -508,11 +503,11 @@
         <div>
           <h5>Get help</h5>
           <ul>
-            <li><a href="#chat">Chat with our AI</a></li>
+            <li><a href="#services">Call a service</a></li>
             <li><a href="/guides/index.html">How-to Guides</a></li>
             <li><a href="/privacy.html">Privacy Policy</a></li>
             <li><a href="/terms.html">Terms of Service</a></li>
-            <li><a href="#chat">Find the right service</a></li>
+            <li><a href="#services">Find the right service</a></li>
           </ul>
         </div>
       </div>
@@ -526,253 +521,13 @@
     </div>
   </footer>
 
-  <!-- Sticky mobile call bar (visible only on small screens) — routes to chat -->
+  <!-- Sticky mobile shortcut to service cards -->
   <div class="mobile-call-bar">
-    <a href="#chat" id="mobileChatBtn">💬 Talk to the AI</a>
+    <a href="#services">📞 Choose a service to call</a>
   </div>
 
   <script>
-    // ===== AI chat (integrated section) =====
-    (function () {
-      var bodyEl = document.getElementById('chatBody');
-      var text = document.getElementById('chatText');
-      var sendBtn = document.getElementById('sendBtn');
-      var newChat = document.getElementById('newChat');
-      var convo = [];
-
-      function addMsg(kind, content) {
-        var row = document.createElement('div');
-        row.className = 'msg ' + kind;
-        var avatar = document.createElement('div');
-        avatar.className = 'avatar';
-        avatar.textContent = kind === 'assistant' ? '🤖' : '🙂';
-        var bubble = document.createElement('div');
-        bubble.className = 'bubble';
-        if (kind === 'assistant' && typeof content === 'object') bubble.appendChild(content);
-        else bubble.textContent = content;
-        row.appendChild(avatar); row.appendChild(bubble);
-        bodyEl.appendChild(row);
-        bodyEl.scrollTop = bodyEl.scrollHeight;
-        return row;
-      }
-
-      function typingIndicator() {
-        var el = document.createElement('span');
-        el.className = 'typing';
-        el.innerHTML = '<i></i><i></i><i></i>';
-        return el;
-      }
-
-      function setCallStatus(el, opts, service) {
-        if (!el) return;
-        var s = el.querySelector('.call-status');
-        if (!s) return;
-        if (opts && opts.available === false) {
-          s.textContent = 'All ' + (service || '') + ' lines are busy right now — checking again automatically.';
-          s.style.color = '#b3261e';
-        } else if (opts && opts.available === true) {
-          s.textContent = 'A technician is standing by — call now.';
-          s.style.color = '#0b6b2f';
-        } else {
-          s.textContent = '';
-        }
-      }
-
-      function addCallCard(service, servicePhone, opts) {
-        if (!servicePhone || !servicePhone.e164) return null;
-        var el = document.createElement('div');
-        el.className = 'callcard';
-        el.innerHTML =
-          '<h5>Who to call</h5>' +
-          '<p>The ' + service + ' team at Top Shield Home Services can help you.</p>' +
-          '<p class="call-status" style="font-size:13px;margin:0 0 8px;color:var(--text-2)"></p>' +
-          '<a href="tel:' + servicePhone.e164 + '">📞 Call ' + servicePhone.display + '</a>' +
-          '<p style="font-size:12px;color:var(--text-2);margin:8px 0 0;">Stay on the line — connection can take a few seconds.</p>';
-        bodyEl.appendChild(el);
-        bodyEl.scrollTop = bodyEl.scrollHeight;
-        setCallStatus(el, opts, service);
-        return el;
-      }
-
-      function updateCallCardNumber(el, servicePhone, opts, service) {
-        if (!el || !servicePhone || !servicePhone.e164) return;
-        var a = el.querySelector('a');
-        if (a) { a.href = 'tel:' + servicePhone.e164; a.textContent = '📞 Call ' + servicePhone.display; }
-        setCallStatus(el, opts, service);
-      }
-
-      // A Lead Router RTB reservation is very short-lived, so while the call
-      // card is on screen we keep refreshing it. The tap itself stays a plain
-      // tel: link, which works on every phone.
-      function reserveCall(service, ctx, cardEl, visitorId) {
-        if (!ctx || !ctx.phone || !cardEl) return;
-        var busy = false;
-        cardEl.__rtbStarted = Date.now();
-        function request() {
-          if (busy) return;
-          busy = true;
-          fetch('/api/dni', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              service: service,
-              visitorId: visitorId,
-              phone: ctx.phone,
-              zip: ctx.zip || '',
-              state: ctx.state || '',
-            }),
-          })
-          .then(function (r) { return r.json(); })
-          .then(function (dni) {
-            if (dni && dni.ok && dni.e164) {
-              updateCallCardNumber(cardEl, { e164: dni.e164, display: dni.display }, dni, service);
-              if (dni.refreshMs > 0 && !cardEl.__rtbTimer) {
-                cardEl.__rtbTimer = setInterval(function () {
-                  if (!cardEl.isConnected || Date.now() - cardEl.__rtbStarted > 5 * 60 * 1000) {
-                    clearInterval(cardEl.__rtbTimer);
-                    cardEl.__rtbTimer = null;
-                    return;
-                  }
-                  request();
-                }, Math.max(4000, dni.refreshMs));
-              }
-            }
-            busy = false;
-          }, function () { busy = false; });
-        }
-        request();
-      }
-
-      function addCallNowCard(service, callNow) {
-        var el = document.createElement('div');
-        el.className = 'callcard bridge';
-        var bid = callNow.bid ? ' (bid $' + Number(callNow.bid).toFixed(2) + ')' : '';
-        el.innerHTML =
-          '<h5>✅ You\'re matched with a ' + (service || 'home service') + ' pro!</h5>' +
-          '<p>Tap below to be connected now.' + bid + '</p>' +
-          '<a href="tel:' + callNow.phone + '">📞 Call now</a>' +
-          '<p style="font-size:12px;color:var(--text-2);margin:8px 0 0;">Stay on the line — connection can take a few seconds.</p>';
-        bodyEl.appendChild(el);
-        bodyEl.scrollTop = bodyEl.scrollHeight;
-      }
-
-      function send(message) {
-        convo.push({ role: 'user', content: message });
-        addMsg('user', message);
-        var t = addMsg('assistant', typingIndicator());
-        var cardEl = null;
-        sendBtn.disabled = true;
-        fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: convo })
-        })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          t.remove();
-          convo.push({ role: 'assistant', content: data.reply });
-          addMsg('assistant', data.reply);
-          if (data.callNow && data.callNow.phone) addCallNowCard(data.service, data.callNow);
-          if (data.complete && data.service && !data.callNow) {
-            // Show a number immediately, then replace it with the visitor's own
-            // DNI number and keep a live buyer reservation behind it.
-            var visitorId = (window.__visitorId || (window.__visitorId = 'v' + Date.now() + Math.random().toString(36).slice(2, 8)));
-            cardEl = addCallCard(data.service, data.servicePhone);
-            if (cardEl && data.callContext && data.callContext.phone) {
-              reserveCall(data.service, data.callContext, cardEl, visitorId);
-            }
-          } else if (data.service) {
-            addCallCard(data.service, data.servicePhone);
-          }
-          sendBtn.disabled = false;
-          text.focus({ preventScroll: true });
-          keepChatVisible();
-        })
-        .catch(function () {
-          t.remove();
-          addMsg('assistant', 'Sorry, I had trouble reaching my assistant. Please try again in a moment.');
-          sendBtn.disabled = false;
-          keepChatVisible();
-        });
-        text.value = '';
-        text.style.height = 'auto';
-      }
-
-      function resetChat() {
-        convo = [];
-        bodyEl.innerHTML = '';
-        addMsg('assistant', "Welcome to Top Shield Home Services! What's going on around your home, and how can I help?");
-      }
-
-      // Keep the chat box on screen (e.g. after sending, so mobile users
-      // don't have to scroll back to it).
-      function keepChatVisible() {
-        var chatBox = document.getElementById('chat');
-        if (!chatBox || !chatBox.scrollIntoView) return;
-        var r = chatBox.getBoundingClientRect();
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        // Only scroll if the chat is mostly off-screen.
-        if (r.bottom < 120 || r.top > vh - 120) {
-          chatBox.scrollIntoView({ behavior: 'auto', block: 'center' });
-        }
-      }
-
-      // On mobile, lock the page scroll while the chat input is focused so
-      // the browser can't jerk the page away from the conversation when the
-      // keyboard opens or a message is sent. The chat's own message list
-      // keeps scrolling normally inside its container.
-      function isMobileView() {
-        return window.matchMedia('(max-width: 720px)').matches;
-      }
-      function lockPageScroll() {
-        if (!isMobileView()) return;
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
-      }
-      function unlockPageScroll() {
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }
-
-      text.addEventListener('input', function () {
-        text.style.height = 'auto';
-        text.style.height = Math.min(text.scrollHeight, 120) + 'px';
-      });
-      text.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); var v = text.value.trim(); if (v) send(v); }
-      });
-      sendBtn.addEventListener('click', function () { var v = text.value.trim(); if (v) send(v); });
-      newChat.addEventListener('click', resetChat);
-
-      // Lock the page while typing in the chat, unlock when leaving the input.
-      text.addEventListener('focus', function () {
-        lockPageScroll();
-        keepChatVisible();
-      });
-      text.addEventListener('blur', function () {
-        setTimeout(unlockPageScroll, 300);
-      });
-
-      // Mobile "Talk to the AI" bar: smooth-scroll to the chat and focus
-      // the input without the page jumping past the conversation.
-      var mobileChatBtn = document.getElementById('mobileChatBtn');
-      if (mobileChatBtn) {
-        mobileChatBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          var chatBox = document.getElementById('chat');
-          if (chatBox && chatBox.scrollIntoView) chatBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(function () {
-            text.focus({ preventScroll: true });
-            keepChatVisible();
-          }, 350);
-        });
-      }
-
-      resetChat();
-
-      // Footer year + smooth scroll for the "Talk to the AI" buttons
-      document.getElementById('year').textContent = new Date().getFullYear();
-    })();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
   <!-- Cost calculator data (generated by generate-cost.js) -->
