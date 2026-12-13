@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Top Shield Home Services — Home Services Done Right</title>
   <meta name="description" content="Top Shield Home Services connects you with trusted local pros for home repairs, remodeling, restoration and more. Choose a service and call directly.">
   <link rel="canonical" href="https://topshieldhome.com/">
@@ -63,6 +63,7 @@
     a:hover { text-decoration: underline; }
     :focus-visible { outline: 3px solid rgba(0,113,227,.5); outline-offset: 2px; border-radius: 6px; }
     .container { width: min(980px, 88%); margin-inline: auto; }
+    #services, #cost, #all-services { scroll-margin-top: 68px; }
 
     /* Sticky mobile call bar (hidden on desktop) */
     .mobile-call-bar {
@@ -141,7 +142,7 @@
     .svc.callable { position: relative; }
     .svc.callable::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--green); border-radius: var(--radius) var(--radius) 0 0; }
     .call-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 12px; font-weight: 700; color: #0b6b2f; background: rgba(52,199,89,.15); padding: 4px 11px; border-radius: 980px; }
-    .svc-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 18px; padding: 11px 16px; border-radius: 999px; background: var(--green); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 7px rgba(0,0,0,.10); }
+    .svc-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 18px; padding: 12px 16px; min-height: 48px; border-radius: 999px; background: var(--green); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 7px rgba(0,0,0,.10); }
     .svc-call:hover { background: #2cb34e; color: #fff; text-decoration: none; }
 
     /* ===== Cost calculator ===== */
@@ -244,23 +245,46 @@
       section { padding: 80px 0; }
     }
     @media (max-width: 720px) {
-      .services-grid { grid-template-columns: 1fr; }
+      .container { width: min(100% - 32px, 560px); }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .svc { padding: 22px 18px; border-radius: 16px; }
+      .svc h3 { font-size: 20px; }
+      .svc p { font-size: 15px; }
+      .svc-call { display: flex; width: 100%; min-height: 50px; margin-top: 14px; font-size: 16px; border-radius: 12px; }
       .steps { grid-template-columns: 1fr; }
-      .cats { grid-template-columns: 1fr; }
-      .cat ul { grid-template-columns: 1fr; }
-      .hero { padding: 36px 0 56px; }
-      .hero .chat-box { height: 520px; margin-top: 22px; }
-      .hero-copy { padding: 0 12px; }
-      .hero-copy h1 { font-size: 28px; }
-      .hero-copy .lead { font-size: 18px; }
-      .hero-stats { gap: 28px !important; }
-      .hero-copy .stat .num { font-size: 30px; }
-      .bubble { max-width: 86%; }
-      .callcard { max-width: 86%; }
-      .section-head { margin-bottom: 36px; }
-      /* Sticky mobile call bar */
-      .mobile-call-bar { display: flex; }
-      body { padding-bottom: 64px; }
+      .cats { grid-template-columns: 1fr; gap: 12px; }
+      .cat { padding: 22px 18px; }
+      .cat ul { grid-template-columns: 1fr; gap: 10px; }
+      .cat li { font-size: 15px; }
+      .hero { padding: 30px 0 38px; }
+      .hero-copy { padding: 0 8px; }
+      .hero-copy h1 { font-size: clamp(27px, 7vw, 34px); line-height: 1.1; }
+      .hero-copy .lead { font-size: 17px; margin-bottom: 22px; }
+      .hero-copy .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+      .hero-copy .stat .num { font-size: clamp(22px, 6vw, 28px); }
+      .hero-copy .stat .lbl { font-size: 11px; line-height: 1.25; }
+      .section-head { margin-bottom: 28px; }
+      section { padding: 54px 0; }
+      .section-head h2 { font-size: 30px; }
+      .section-head p { font-size: 16px; }
+      .cost-calc { padding: 18px; gap: 16px; }
+      .cost-fields { gap: 12px; }
+      .cost-fields select, .cost-fields input { min-height: 48px; }
+      .cost-result { padding: 18px; }
+      .cost-result .btn-primary { display: block; min-height: 48px; padding: 13px 16px; }
+      .topbar { min-height: 52px; height: auto; padding: max(10px, env(safe-area-inset-top)) 16px 10px; }
+      .topbar-right { gap: 18px; }
+      .topbar-right a, .online { font-size: 14px !important; }
+      .mobile-call-bar { display: flex; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+      .mobile-call-bar a { min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 16px; border-radius: 13px; }
+      body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+      .footer-grid { gap: 22px 16px; }
+      .site-footer { padding-bottom: 24px; }
+    }
+    @media (max-width: 380px) {
+      .topbar-right { gap: 12px; }
+      .topbar-right a, .online { font-size: 12px !important; }
+      .svc { padding-inline: 16px; }
     }
   </style>
 </head>
