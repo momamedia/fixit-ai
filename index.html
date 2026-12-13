@@ -129,6 +129,12 @@
     .call-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 12px; font-weight: 700; color: #0b6b2f; background: rgba(52,199,89,.15); padding: 4px 11px; border-radius: 980px; }
     .svc-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 18px; padding: 12px 16px; min-height: 48px; border-radius: 999px; background: var(--green); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 7px rgba(0,0,0,.10); }
     .svc-call:hover { background: #2cb34e; color: #fff; text-decoration: none; }
+    @keyframes call-availability-pulse {
+      0%, 100% { box-shadow: 0 2px 7px rgba(0,0,0,.10), 0 0 0 0 rgba(52,199,89,.28); }
+      50% { box-shadow: 0 3px 12px rgba(0,0,0,.12), 0 0 0 6px rgba(52,199,89,0); }
+    }
+    .svc-call { animation: call-availability-pulse 2.8s ease-out infinite; }
+    .svc-call:hover, .svc-call:focus-visible { animation-play-state: paused; }
 
     /* ===== Cost calculator ===== */
     .cost-calc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; background: #fff; border-radius: var(--radius); padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
@@ -218,6 +224,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .typing i { animation: none; opacity: .6; }
+      .svc-call { animation: none; }
     }
 
     /* ===== Responsive ===== */
