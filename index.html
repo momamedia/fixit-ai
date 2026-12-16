@@ -47,12 +47,12 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #ffffff;
-      --bg-alt: #f5f5f7;
-      --text: #1d1d1f;
-      --text-2: #6e6e73;
-      --blue: #0071e3;
-      --blue-dark: #0066cc;
-      --green: #34c759;
+      --bg-alt: #f4f7fa;
+      --text: #14243a;
+      --text-2: #5e6b7c;
+      --blue: #1769aa;
+      --blue-dark: #105486;
+      --green: #159447;
       --line: #d2d2d7;
       --radius: 18px;
       --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -294,29 +294,118 @@
       .topbar-right a, .online { font-size: 12px !important; }
       .svc { padding-inline: 16px; }
     }
+
+    /* ===== TopShield Roofing-inspired brand system ===== */
+    .topbar { min-height: 76px; height: auto; padding: 12px max(5.5%, 24px); background: rgba(255,255,255,.96); border-bottom: 1px solid #e7edf2; gap: 24px; }
+    .brand { flex: 0 0 auto; gap: 11px; color: #14243a; font-size: 21px; font-weight: 800; letter-spacing: -.035em; }
+    .brand em { color: #1769aa; font-style: normal; font-weight: 800; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 10px; background: #142f4d; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.04em; }
+    .topbar-right { display: flex; align-items: center; gap: clamp(12px, 2vw, 25px); }
+    .topbar-right a { color: #24374d; font-size: 14px; font-weight: 650; white-space: nowrap; }
+    .topbar-right a:hover { color: #1769aa; text-decoration: none; }
+    .topbar-right .nav-call { color: #fff; background: #159447; border-radius: 7px; padding: 12px 18px; box-shadow: 0 5px 14px rgba(21,148,71,.16); }
+    .topbar-right .nav-call:hover { background: #10783a; color: #fff; }
+    .hero { background: #f3f6f9; padding: 56px 0 62px; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(30px, 5vw, 64px); }
+    .hero-copy { max-width: 620px; margin: 0; padding: 0; text-align: left; }
+    .hero-eyebrow { color: #1769aa; font-size: 12px; font-weight: 800; letter-spacing: .16em; margin-bottom: 17px; }
+    .hero-copy h1 { color: #14243a; font-size: clamp(42px, 5.2vw, 66px); line-height: 1.02; letter-spacing: -.045em; font-weight: 850; margin-bottom: 22px; }
+    .hero-copy h1 .hl { background: none; color: #1769aa; -webkit-text-fill-color: #1769aa; }
+    .hero-copy .lead { color: #5e6b7c; font-size: 18px; line-height: 1.65; max-width: 54ch; margin: 0 0 28px; letter-spacing: 0; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .hero-primary { display: inline-flex; align-items: center; gap: 14px; padding: 15px 21px; border-radius: 7px; background: #159447; color: #fff; font-size: 15px; font-weight: 750; box-shadow: 0 7px 18px rgba(21,148,71,.17); }
+    .hero-primary:hover { background: #10783a; color: #fff; text-decoration: none; }
+    .hero-primary span { font-size: 20px; line-height: 1; }
+    .hero-phone { display: grid; gap: 1px; color: #5e6b7c; font-size: 12px; font-weight: 600; }
+    .hero-phone strong { color: #14243a; font-size: 17px; }
+    .hero-phone:hover { text-decoration: none; color: #1769aa; }
+    .hero-assurance { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 25px; color: #536477; font-size: 12px; font-weight: 650; }
+    .hero-assurance span { color: #159447; font-weight: 900; }
+    .hero-visual { min-width: 0; position: relative; }
+    .hero-visual img { display: block; width: 100%; height: clamp(300px, 34vw, 440px); object-fit: cover; border-radius: 12px; box-shadow: 0 18px 45px rgba(18,39,62,.16); }
+    .hero-photo-caption { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 9px; padding: 11px 15px; border-radius: 7px; background: rgba(255,255,255,.95); color: #14243a; font-size: 13px; font-weight: 750; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    .caption-dot { width: 8px; height: 8px; border-radius: 50%; background: #159447; }
+    .section-head h2 { color: #14243a; }
+    .section-head p { color: #5e6b7c; }
+    .svc { background-color: #fff; border: 1px solid #e5ebf0; box-shadow: 0 5px 18px rgba(20,36,58,.045); }
+    .svc.callable::after { background: #159447; }
+    .svc-call { background: #159447; border-radius: 7px; box-shadow: none; }
+    .svc-call:hover { background: #10783a; }
+    .svc-site-link { color: #1769aa; }
+    .all-services { background: #f3f6f9; }
+    .cat, .value { border: 1px solid #e5ebf0; box-shadow: 0 5px 18px rgba(20,36,58,.035); }
+    .step { background: #f3f6f9; }
+    .site-footer { background: #14243a; color: #d6e0e9; }
+    .site-footer h5, .footer-brand .brand, .footer-brand .brand em { color: #fff; }
+    .site-footer ul a, .footer-bottom a { color: #a9d1f1; }
+    .footer-bottom { border-color: rgba(255,255,255,.18); color: #c1cfdb; }
+    @media (max-width: 900px) {
+      .topbar { padding-inline: 22px; flex-wrap: wrap; }
+      .topbar-right { gap: 14px; }
+      .hero-layout { grid-template-columns: 1fr 1fr; gap: 26px; }
+      .hero-copy h1 { font-size: clamp(36px, 5vw, 48px); }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: max(10px, env(safe-area-inset-top)) 16px 12px; gap: 12px; }
+      .brand { font-size: 19px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .topbar-right { width: 100%; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; gap: 18px; }
+      .topbar-right a { font-size: 13px !important; }
+      .topbar-right .nav-call { padding: 9px 13px; }
+      .hero { padding: 34px 0 40px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 26px; }
+      .hero-copy { text-align: left; padding: 0; }
+      .hero-eyebrow { font-size: 11px; margin-bottom: 13px; }
+      .hero-copy h1 { font-size: clamp(39px, 10vw, 50px); line-height: 1.03; margin-bottom: 16px; }
+      .hero-copy .lead { font-size: 16px; line-height: 1.55; margin-bottom: 20px; }
+      .hero-actions { align-items: stretch; gap: 14px; }
+      .hero-primary { justify-content: center; min-height: 50px; }
+      .hero-phone { justify-content: center; }
+      .hero-visual img { height: 250px; border-radius: 9px; }
+      .hero-photo-caption { left: 12px; bottom: 12px; font-size: 12px; padding: 9px 12px; }
+      .hero-assurance { font-size: 11px; margin-top: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-primary, .nav-call { transition: none; }
+    }
+
   </style>
 </head>
 <body id="top">
 
   <!-- Header -->
   <header class="topbar">
-    <div class="topbar-right">
-      <a href="/cost/index.html" style="font-size:13px;color:var(--text-2);font-weight:500">Costs</a>
-      <a href="/guides/index.html" style="font-size:13px;color:var(--text-2);font-weight:500">Guides</a>
-      <span class="online"><span class="dot"></span>Phone support</span>
-    </div>
+    <a class="brand" href="#top" aria-label="TopShield Home homepage">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span>TopShield <em>HOME</em></span>
+    </a>
+    <nav class="topbar-right" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#why">Why TopShield</a>
+      <a href="#how">How it works</a>
+      <a href="/cost/index.html">Costs</a>
+      <a href="/guides/index.html">Guides</a>
+      <a class="nav-call" href="tel:+12139658196">Call (213) 965-8196</a>
+    </nav>
   </header>
 
   <main>
-  <!-- Hero with direct service calls -->
+  <!-- Hero inspired by TopShield Roofing -->
   <section class="hero">
-    <div class="hero-copy">
-      <h1><span class="nowrap">Home services done <span class="hl">right</span>.</span><br>Fast and vetted.</h1>
-      <p class="lead">Choose the service you need below and call directly. Each service has its own phone line, so you can reach the right team without filling out a form or waiting for a chat.</p>
-      <div class="hero-stats">
-        <div class="stat"><div class="num">4.9★</div><div class="lbl">Average rating</div></div>
-        <div class="stat"><div class="num">15k+</div><div class="lbl">Jobs completed</div></div>
-        <div class="stat"><div class="num">30+</div><div class="lbl">Service categories</div></div>
+    <div class="hero-layout container">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">YOUR HOME. OUR COMMITMENT.</div>
+        <h1>Home services.<br><span class="hl">Done right.</span><br>That's TopShield.</h1>
+        <p class="lead">From urgent repairs to home improvements, connect with the right service team. Choose what you need and call directly — no forms and no waiting for chat.</p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="#services">Explore Home Services <span aria-hidden="true">→</span></a>
+          <a class="hero-phone" href="tel:+12139658196">Call anytime <strong>(213) 965-8196</strong></a>
+        </div>
+        <div class="hero-assurance"><span>✓</span> Direct service phone lines <span>✓</span> Nationwide service connections</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://topshieldroofinghome.com/assets/roofing-home-Eo8D0oZg.jpg" alt="Beautiful home with a newly installed roof">
+        <div class="hero-photo-caption"><span class="caption-dot"></span> One call. The right home service.</div>
       </div>
     </div>
   </section>
