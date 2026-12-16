@@ -1056,6 +1056,17 @@ const server = http.createServer(async (req, res) => {
     const PUBLIC_FILE_ALLOWLIST = new Set([
       '/index.html', '/chat.html', '/privacy.html', '/terms.html',
       '/call-timing-flow.html', '/robots.txt', '/sitemap.xml',
+      '/images/services/card-photos/appliance-repair.jpg',
+      '/images/services/card-photos/electrical.jpg',
+      '/images/services/card-photos/garage-door.jpg',
+      '/images/services/card-photos/hvac.jpg',
+      '/images/services/card-photos/locksmith.jpg',
+      '/images/services/card-photos/pest-control.jpg',
+      '/images/services/card-photos/plumbing.jpg',
+      '/images/services/card-photos/portable-toilets.jpg',
+      '/images/services/card-photos/roofing.jpg',
+      '/images/services/card-photos/water-damage.jpg',
+      '/images/services/card-photos/windows.jpg',
       '/65a1b3bdc7ed6b7bda5d7b7e3a79809e.txt', // IndexNow key
     ]);
     let pathname = decodeURIComponent(url.pathname);
