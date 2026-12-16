@@ -1065,6 +1065,7 @@ const server = http.createServer(async (req, res) => {
       '/images/services/card-photos/plumbing.jpg',
       '/images/services/card-photos/portable-toilets.jpg',
       '/images/services/card-photos/roofing.jpg',
+      '/images/services/card-photos/siding.jpg',
       '/images/services/card-photos/water-damage.jpg',
       '/images/services/card-photos/windows.jpg',
       '/65a1b3bdc7ed6b7bda5d7b7e3a79809e.txt', // IndexNow key
