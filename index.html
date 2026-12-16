@@ -312,7 +312,7 @@
     .topbar-right .nav-call { color: #fff; background: #159447; border-radius: 7px; padding: 12px 18px; box-shadow: 0 5px 14px rgba(21,148,71,.16); }
     .topbar-right .nav-call:hover { background: #10783a; color: #fff; }
     .hero { background: #f3f6f9; padding: 56px 0 62px; }
-    .hero-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(30px, 5vw, 64px); }
+    .hero-layout { max-width: 620px; }
     .hero-copy { max-width: 620px; margin: 0; padding: 0; text-align: left; }
     .hero-eyebrow { color: #1769aa; font-size: 12px; font-weight: 800; letter-spacing: .16em; margin-bottom: 17px; }
     .hero-copy h1 { color: #14243a; font-size: clamp(42px, 5.2vw, 66px); line-height: 1.02; letter-spacing: -.045em; font-weight: 850; margin-bottom: 22px; }
@@ -327,10 +327,6 @@
     .hero-phone:hover { text-decoration: none; color: #1769aa; }
     .hero-assurance { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 25px; color: #536477; font-size: 12px; font-weight: 650; }
     .hero-assurance span { color: #159447; font-weight: 900; }
-    .hero-visual { min-width: 0; position: relative; }
-    .hero-visual img { display: block; width: 100%; height: clamp(300px, 34vw, 440px); object-fit: cover; border-radius: 12px; box-shadow: 0 18px 45px rgba(18,39,62,.16); }
-    .hero-photo-caption { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 9px; padding: 11px 15px; border-radius: 7px; background: rgba(255,255,255,.95); color: #14243a; font-size: 13px; font-weight: 750; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
-    .caption-dot { width: 8px; height: 8px; border-radius: 50%; background: #159447; }
     .section-head h2 { color: #14243a; }
     .section-head p { color: #5e6b7c; }
     .svc { background-color: #fff; border: 1px solid #e5ebf0; box-shadow: 0 5px 18px rgba(20,36,58,.045); }
@@ -345,7 +341,6 @@
       0%, 100% { opacity: .72; transform: scale(.84); box-shadow: 0 0 0 0 rgba(141,255,173,.48); }
       50% { opacity: 1; transform: scale(1.16); box-shadow: 0 0 0 4px rgba(141,255,173,0); }
     }
-    .caption-dot { animation: green-status-pulse 1.8s ease-in-out infinite; }
     @keyframes green-status-pulse {
       0%, 100% { opacity: .7; transform: scale(.86); box-shadow: 0 0 0 0 rgba(21,148,71,.35); }
       50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 4px rgba(21,148,71,0); }
@@ -373,7 +368,6 @@
       .topbar-right a { font-size: 13px !important; }
       .topbar-right .nav-call { padding: 9px 13px; }
       .hero { padding: 34px 0 40px; }
-      .hero-layout { grid-template-columns: 1fr; gap: 26px; }
       .hero-copy { text-align: left; padding: 0; }
       .hero-eyebrow { font-size: 11px; margin-bottom: 13px; }
       .hero-copy h1 { font-size: clamp(39px, 10vw, 50px); line-height: 1.03; margin-bottom: 16px; }
@@ -381,8 +375,6 @@
       .hero-actions { align-items: stretch; gap: 14px; }
       .hero-primary { justify-content: center; min-height: 50px; }
       .hero-phone { justify-content: center; }
-      .hero-visual img { height: 250px; border-radius: 9px; }
-      .hero-photo-caption { left: 12px; bottom: 12px; font-size: 12px; padding: 9px 12px; }
       .hero-assurance { font-size: 11px; margin-top: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -418,10 +410,6 @@
           <a class="hero-phone" href="#services">Find the right service <strong>Browse all services →</strong></a>
         </div>
         <div class="hero-assurance"><span>✓</span> Direct service phone lines <span>✓</span> Nationwide service connections</div>
-      </div>
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85" alt="Beautiful modern family home" loading="eager" decoding="async">
-        <div class="hero-photo-caption"><span class="caption-dot"></span> One call. The right home service.</div>
       </div>
     </div>
   </section>
