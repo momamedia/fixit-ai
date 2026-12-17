@@ -81,10 +81,10 @@ const smallCSS = `
 const breadcrumb = (path, title, hub) => ({'@type':'BreadcrumbList',itemListElement:[
   ['Home','/'],['Home Services',HUB],...(hub ? [] : [[title,path]])
 ].map(([name, item], i) => ({'@type':'ListItem', position:i+1, name, item:SITE+item}))});
-function shell(path, title, description, hero, body, hub=false) {
+function shell(path, title, description, hero, body, hub=false, trail=null) {
   const structured = {'@context':'https://schema.org','@graph':[
     {'@type':hub?'CollectionPage':'WebPage',url:SITE+path,name:title,description,inLanguage:'en-US',publisher:{'@type':'Organization','@id':SITE+'/#organization',name:BRAND,url:SITE+'/'}},
-    breadcrumb(path,title,hub),
+    trail ? {'@type':'BreadcrumbList',itemListElement:trail.map(([name, item], i) => ({'@type':'ListItem',position:i+1,name,item:SITE+item}))} : breadcrumb(path,title,hub),
     ...(hub ? [{'@type':'ItemList',itemListElement:SERVICES.map((row,i)=>({'@type':'ListItem',position:i+1,name:row[1],url:SITE+urlFor(row)}))}] : []),
   ]};
   return `<!doctype html>
@@ -92,7 +92,7 @@ function shell(path, title, description, hero, body, hub=false) {
 <title>${esc(title)} | ${BRAND}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE+path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} | ${BRAND}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${SITE+path}">
 <script type="application/ld+json">${JSON.stringify(structured).replace(/</g,'\\u003c')}</script><style>${smallCSS}</style><link rel="stylesheet" href="/topshield-theme.css?v=1"></head><body>
-<header class="topbar"><a class="brand" href="/">${BRAND}</a><nav aria-label="Main navigation"><a href="${HUB}">Services</a><a href="/cost/index.html">Costs</a><a href="/guides/index.html">Guides</a></nav></header>
+<header class="topbar"><a class="brand" href="/">${BRAND}</a><nav aria-label="Main navigation"><a href="${HUB}">Services</a><a href="/local/">Cities</a><a href="/cost/index.html">Costs</a><a href="/guides/index.html">Guides</a></nav></header>
 ${hero}<main class="wrap">${body}</main>
 <footer class="site-foot"><div class="wrap"><p><a href="/">${BRAND}</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p></div></footer></body></html>`;
 }
@@ -109,7 +109,7 @@ function renderService(row, phone, imageAlt) {
 function renderHub() {
   const title = 'Home Services';
   const description = 'Find home-service information by trade. Compare costs, learn what to ask before hiring, and find existing call options where listed.';
-  return shell(HUB,title,description,`<section class="hero"><div class="wrap"><div class="eyebrow"><a href="/">Home</a> · Services</div><h1>${title}</h1><p class="lede">${description}</p></div></section>`,`<h2>Browse by service</h2><ul class="service-list">${list}</ul>`,true);
+  return shell(HUB,title,description,`<section class="hero"><div class="wrap"><div class="eyebrow"><a href="/">Home</a> · Services</div><h1>${title}</h1><p class="lede">${description}</p></div></section>`,`<h2>Browse by service</h2><p><a href="/local/">Browse home services by city</a></p><ul class="service-list">${list}</ul>`,true);
 }
 // Keep the published sitemap in step with these application routes, including after a guide rebuild.
 function withSitemapRoutes(xml) {
@@ -118,7 +118,7 @@ function withSitemapRoutes(xml) {
     .replace('</urlset>', `${entries}\n</urlset>`);
 }
 
-function withRelatedService(pathname, html) {
+function withRelatedService(pathname, html, localLink="") {
   const costSlug = pathname.match(/^\/cost\/([a-z-]+)-cost-in-[a-z-]+\.html$/)?.[1];
   const guideSlug = pathname.match(/^\/guides\/([a-z-]+)\/index\.html$/)?.[1];
   const row = SERVICES.find(item => (costSlug && item[2] === costSlug) || (guideSlug && item[3] === guideSlug));
@@ -136,7 +136,7 @@ function withRelatedService(pathname, html) {
       try { return JSON.parse(json)['@type'] === 'Service' ? '' : tag; } catch { return tag; }
     });
   }
-  const related = `<p><a href="${urlFor(row)}">${esc(row[1])}: what to ask before hiring</a></p>\n`;
+  const related = `<p><a href="${urlFor(row)}">${esc(row[1])}: what to ask before hiring</a>${localLink}</p>\n`;
   return html.replace(/(<main[^>]*>(?:\s*<div class="wrap">)?)/i, `$1\n${related}`);
 }
-module.exports = {HUB,byPath,renderService,renderHub,withSitemapRoutes,withRelatedService};
+module.exports = {SERVICES,esc,urlFor,shell,HUB,byPath,renderService,renderHub,withSitemapRoutes,withRelatedService};
