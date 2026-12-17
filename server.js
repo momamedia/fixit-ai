@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname; // fixit-ai/
+const servicePages = require('./service-pages');
 const LEADS_FILE = path.join(ROOT, '.data', 'leads.json');
 
 // ---------------------------------------------------------------------------
@@ -1073,6 +1074,25 @@ const server = http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === '/' || pathname === '') pathname = '/index.html';
 
+    if ((req.method === 'GET' || req.method === 'HEAD') && pathname.startsWith(servicePages.HUB)) {
+      const row = servicePages.byPath.get(pathname);
+      if (row || pathname === servicePages.HUB) {
+        const phone = row && row[4] ? getServicePhone(row[4][1]) : null;
+        const data = row ? servicePages.renderService(row, phone, '') : servicePages.renderHub();
+        addSecurityHeaders(res);
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(req.method === 'HEAD' ? undefined : data);
+        return;
+      }
+    }
+    if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/services') {
+      addSecurityHeaders(res);
+      res.writeHead(301, { Location: servicePages.HUB });
+      res.end();
+      return;
+    }
+
+
     const isAllowed =
       PUBLIC_FILE_ALLOWLIST.has(pathname) ||
       (pathname.startsWith('/guides/') && path.extname(pathname) === '.html') ||
@@ -1089,9 +1109,11 @@ const server = http.createServer(async (req, res) => {
     const filePath = path.join(ROOT, path.normalize(pathname).replace(/^([/\\])+/, ''));
     const ext = path.extname(filePath).toLowerCase();
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-      const data = ext === '.html' && pathname !== '/index.html' && pathname !== '/chat.html'
+      let data = ext === '.html' && pathname !== '/index.html' && pathname !== '/chat.html'
         ? fs.readFileSync(filePath, 'utf8').replace(/<\/head>/i, '<link rel="stylesheet" href="/topshield-theme.css?v=1">\n</head>')
         : fs.readFileSync(filePath);
+      if (pathname === '/sitemap.xml') data = servicePages.withSitemapRoutes(data.toString('utf8'));
+      if (ext === '.html') data = servicePages.withRelatedService(pathname, data);
       addSecurityHeaders(res);
       res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
       res.end(data);
