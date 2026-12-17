@@ -1055,7 +1055,7 @@ const server = http.createServer(async (req, res) => {
     // or anything else not in the allow-list below.
     const PUBLIC_FILE_ALLOWLIST = new Set([
       '/index.html', '/chat.html', '/privacy.html', '/terms.html',
-      '/call-timing-flow.html', '/robots.txt', '/sitemap.xml',
+      '/call-timing-flow.html', '/robots.txt', '/sitemap.xml', '/topshield-theme.css',
       '/images/services/card-photos/appliance-repair.jpg',
       '/images/services/card-photos/electrical.jpg',
       '/images/services/card-photos/garage-door.jpg',
@@ -1089,7 +1089,9 @@ const server = http.createServer(async (req, res) => {
     const filePath = path.join(ROOT, path.normalize(pathname).replace(/^([/\\])+/, ''));
     const ext = path.extname(filePath).toLowerCase();
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-      const data = fs.readFileSync(filePath);
+      const data = ext === '.html' && pathname !== '/index.html' && pathname !== '/chat.html'
+        ? fs.readFileSync(filePath, 'utf8').replace(/<\/head>/i, '<link rel="stylesheet" href="/topshield-theme.css?v=1">\n</head>')
+        : fs.readFileSync(filePath);
       addSecurityHeaders(res);
       res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
       res.end(data);

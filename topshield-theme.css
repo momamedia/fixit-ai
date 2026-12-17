@@ -1,0 +1,83 @@
+/* Shared appearance for Top Shield Home guides, costs, policies and diagrams. */
+:root {
+  --bg: #fff;
+  --bg-alt: #f5f7f6;
+  --text: #1d1d1f;
+  --text-2: #52525b;
+  --blue: #065f46;
+  --blue-dark: #064e3b;
+  --green: #047857;
+  --line: #dce6e0;
+  --radius: 20px;
+  --font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+body { font-family: var(--font); color: var(--text); }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid #0a9068; outline-offset: 3px; }
+.topbar {
+  z-index: 50;
+  gap: 12px 20px;
+  min-height: 64px;
+  height: auto;
+  padding: 8px max(calc((100% - 1120px) / 2),24px);
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid #e3ebe6;
+}
+.topbar .brand { color: var(--text); line-height: 1.22; font-weight: 750; letter-spacing: -.025em; }
+.topbar .brand .logo { flex-shrink: 0; background: var(--green); }
+.topnav { color: var(--text-2); gap: 8px 18px; flex-wrap: wrap; }
+.topbar .topnav > a:not(.btn) { color: var(--text-2); min-height: 36px; display: inline-flex; align-items: center; }
+.topbar .topnav > a:hover { color: var(--blue); }
+.btn, .calc button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; text-align: center; line-height: 1.2;
+  border-radius: 999px; color: #fff; background: var(--green);
+  font-family: var(--font); font-weight: 650; padding-inline: 17px;
+}
+.btn:hover, .calc button:hover, .topbar .topnav > .btn:hover { background: var(--blue); color: #fff; text-decoration: none; }
+.topbar > .btn { flex-shrink: 0; }
+.hero {
+  background: radial-gradient(ellipse at top right, #e8faf1 0, transparent 60%), #fbfcfb;
+  border-bottom: 1px solid #e6eee9;
+}
+.hero h1 { color: var(--text); font-weight: 760; letter-spacing: -.046em; line-height: 1.08; overflow-wrap: anywhere; }
+.hero .eyebrow, .hero .crumbs {
+  width: fit-content; max-width: 100%; padding: 5px 11px;
+  border-radius: 16px; border: 1px solid #a5ead0; background: #ebfbf3;
+  color: var(--blue); font-size: 13px; line-height: 1.45;
+}
+.hero .wrap > p:first-child:not(.lede) { color: var(--blue) !important; }
+.lede { color: var(--text-2); }
+main h2, main h3 { letter-spacing: -.025em; }
+.card, .v { border: 1px solid var(--line); }
+.calc { background: linear-gradient(180deg,#f9fdfa,#eef8f2); border-color: #cde6d9; }
+.calc input { max-width: 100%; }
+.links a:hover, main ul li > a:hover { color: var(--blue); }
+.cta { background: #103b2e; }
+.cta .btn { color: var(--blue); }
+.cta .btn:hover { background: #ebfbf3; color: var(--blue); }
+footer { background: #edf5f0; }
+footer a { color: var(--blue); }
+/* Preserve the diagram's distinct green, amber and red status colors. */
+body:has(> .board) { background: #f4faf7; }
+.board > .column { min-width: min(300px, 100%); border: 1px solid var(--line); border-radius: var(--radius); }
+.board .note { background: var(--bg-alt); }
+@media (max-width: 640px) {
+  .topbar { padding-inline: 14px; flex-wrap: wrap; }
+  .topbar .brand { font-size: clamp(14px,4.2vw,18px); }
+  .topbar .brand .logo { width: 24px; height: 24px; }
+  .topnav { flex: 0 0 100%; gap: 7px 14px; }
+  .topbar .topnav > a:not(.btn) { min-height: 44px; }
+  .topbar > .btn { padding-inline: 12px; }
+  .hero .wrap, main .wrap, main.wrap { width: calc(100% - 32px); }
+  .hero { padding-block: 34px; }
+  .hero h1 { font-size: clamp(29px,8.3vw,42px); }
+  .hero .lede { font-size: 16px; }
+  main { padding-top: 28px; }
+  .v, .calc { padding: 16px; }
+  main > ul, main .wrap > ul { grid-template-columns: minmax(0,1fr); }
+  .v ul, .links { grid-template-columns: minmax(0,1fr); }
+  .navlinks { flex-wrap: wrap; }
+  th, td { padding: 8px 5px; font-size: 13px; overflow-wrap: anywhere; }
+  body:has(> .board) { padding: 16px; }
+}

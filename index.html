@@ -381,13 +381,119 @@
       .hero-primary, .nav-call { transition: none; }
     }
 
+    /* TopShield Home: emerald appearance refresh */
+    :root {
+      --bg-alt: #f5f7f6;
+      --text: #1d1d1f;
+      --text-2: #52525b;
+      --blue: #065f46;
+      --blue-dark: #064e3b;
+      --green: #047857;
+      --line: #dce6e0;
+      --radius: 20px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    :focus-visible { outline: 3px solid #0a9068; outline-offset: 4px; }
+    #services, #cost, #all-services, #why, #how { scroll-margin-top: 76px; }
+
+    .topbar {
+      min-height: 68px;
+      padding: 10px max(calc((100% - 1120px) / 2), 24px);
+      background: rgba(255,255,255,.97);
+      border-color: #e3ebe6;
+      flex-wrap: nowrap;
+    }
+    .topbar-name { white-space: nowrap; color: var(--text); font-size: 19px; font-weight: 780; letter-spacing: -.035em; }
+    .topbar-name span { color: var(--blue); }
+    .topbar-right { gap: clamp(14px, 2vw, 26px); }
+    .topbar-right a { color: var(--text-2); font-weight: 590; }
+    .topbar-right a:hover { color: var(--blue); }
+    .topbar-right .nav-call, .hero-primary, .svc-call {
+      background: var(--green); color: #fff; border-radius: 999px;
+    }
+    .topbar-right .nav-call, .hero-primary { box-shadow: 0 6px 18px rgba(4,120,87,.19); }
+    .topbar-right .nav-call:hover, .hero-primary:hover, .svc-call:hover { background: var(--blue); color: #fff; }
+    .topbar-toggle { display: none; }
+
+    .hero {
+      background: radial-gradient(ellipse at top right, #e8faf1 0, transparent 54%), #fbfcfb;
+      border-bottom: 1px solid #e6eee9;
+      padding: 68px 0 72px;
+    }
+    .hero-layout { width: min(1120px, 88%); max-width: none; }
+    .hero-copy { max-width: 670px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #a5ead0;
+      background: #ebfbf3; color: var(--blue); font-weight: 760; letter-spacing: .09em;
+    }
+    .hero-eyebrow::before { content: ''; width: 7px; height: 7px; background: #00956a; border-radius: 50%; }
+    .hero-copy h1 { color: var(--text); font-size: clamp(50px, 6.2vw, 76px); font-weight: 780; letter-spacing: -.055em; line-height: 1.01; }
+    .hero-copy h1 .hl { color: var(--blue); -webkit-text-fill-color: var(--blue); }
+    .hero-copy .lead, .hero-phone, .hero-assurance { color: var(--text-2); }
+    .hero-phone { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 18px; }
+    .hero-phone strong { color: var(--text); font-size: 15px; }
+    .hero-phone:hover, .hero-phone:hover strong { color: var(--blue); }
+    .hero-assurance span { color: var(--green); margin-inline-end: 7px; }
+    .hero-assurance span:nth-of-type(2) { margin-inline-start: 16px; }
+    .hero-assurance { display: block; line-height: 1.75; }
+    .section-head h2 { color: var(--text); font-weight: 730; letter-spacing: -.043em; }
+    .section-head p { color: var(--text-2); }
+    .svc, .cat, .value { border-color: #dce8e1; box-shadow: 0 4px 18px rgba(6,78,59,.045); }
+    .svc.callable::after { background: #047857; }
+    .svc .flag { background: #e7f8ef; color: var(--blue); }
+    .svc-site-link { color: var(--blue); }
+    .all-services, .step { background: var(--bg-alt); }
+    .site-footer { background: #102d25; color: #deeee6; }
+    .site-footer ul a, .footer-bottom a { color: #b8eed7; }
+    .footer-bottom { color: #d4e6dd; }
+
+    @media (max-width: 880px) {
+      .topbar { min-height: 64px; padding: max(8px, env(safe-area-inset-top)) 18px 8px; flex-wrap: wrap; gap: 8px; }
+      .topbar-right { width: 100%; margin: 0; padding-bottom: 0; overflow-x: visible; flex-wrap: wrap; }
+      .topbar.is-menu-ready .topbar-toggle {
+        display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto;
+        border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--text);
+        cursor: pointer;
+      }
+      .topbar.is-menu-ready .topbar-toggle:hover, .topbar.is-menu-ready .topbar-toggle[aria-expanded='true'] { background: #ebfbf3; color: var(--blue); }
+      .topbar.is-menu-ready .topbar-right {
+        display: none; position: absolute; top: 100%; inset-inline: 10px; width: auto;
+        padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 14px 34px rgba(6,78,59,.14); max-height: calc(100dvh - 80px); overflow-y: auto;
+      }
+      .topbar.is-menu-ready .topbar-toggle[aria-expanded='true'] + .topbar-right { display: grid; gap: 4px; }
+      .topbar.is-menu-ready .topbar-right a { display: flex; align-items: center; min-height: 44px; padding: 8px 13px; border-radius: 10px; }
+      .topbar.is-menu-ready .topbar-right a:not(.nav-call):hover { background: #effaf4; }
+      .topbar.is-menu-ready .topbar-right .nav-call { justify-self: start; margin: 4px; padding-inline: 16px; border-radius: 999px; }
+    }
+    #services > .container { width: min(1120px, 88%); }
+    @media (min-width: 1060px) {
+      .svc-call { padding-inline: 12px; font-size: 14px; }
+    }
+    @media (max-width: 360px) {
+      .value-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .hero { padding: 38px 0 39px; }
+      .hero-layout { width: calc(100% - 36px); }
+      .hero-copy h1 { font-size: clamp(35px, 9.9vw, 48px); line-height: 1.035; }
+      .hero-eyebrow { font-size: 10px; margin-bottom: 17px; }
+      .hero-actions { align-items: flex-start; gap: 12px; }
+      .hero-assurance { margin-top: 20px; }
+      .hero-assurance span:nth-of-type(2) { margin-inline-start: 8px; }
+    }
   </style>
 </head>
 <body id="top">
 
   <!-- Header -->
   <header class="topbar">
-    <nav class="topbar-right" aria-label="Main navigation">
+    <div class="topbar-name">TopShield <span>Home</span></div>
+    <button class="topbar-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="topbar-navigation">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+    </button>
+    <nav class="topbar-right" id="topbar-navigation" aria-label="Main navigation">
       <a href="#services">Services</a>
       <a href="#why">Why TopShield</a>
       <a href="#how">How it works</a>
@@ -396,6 +502,31 @@
       <a class="nav-call" href="#services">Explore Services</a>
     </nav>
   </header>
+  <script>
+    (() => {
+      const header = document.querySelector('.topbar');
+      const toggle = header.querySelector('.topbar-toggle');
+      const nav = header.querySelector('#topbar-navigation');
+      const compact = window.matchMedia('(max-width: 880px)');
+      const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+      const open = state => toggle.setAttribute('aria-expanded', String(state));
+      toggle.addEventListener('click', () => open(!isOpen()));
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a') && compact.matches) open(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen()) { open(false); toggle.focus(); }
+      });
+      document.addEventListener('click', event => {
+        if (isOpen() && !header.contains(event.target)) open(false);
+      });
+      compact.addEventListener('change', () => {
+        if (compact.matches && nav.contains(document.activeElement)) toggle.focus();
+        open(false);
+      });
+      header.classList.add('is-menu-ready');
+    })();
+  </script>
 
   <main>
   <!-- Hero inspired by TopShield Roofing -->
