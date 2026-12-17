@@ -16,6 +16,7 @@ const path = require('path');
 
 const ROOT = __dirname; // fixit-ai/
 const servicePages = require('./service-pages');
+const localPages = require('./local-pages');
 const LEADS_FILE = path.join(ROOT, '.data', 'leads.json');
 
 // ---------------------------------------------------------------------------
@@ -1074,6 +1075,16 @@ const server = http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === '/' || pathname === '') pathname = '/index.html';
 
+    if ((req.method === 'GET' || req.method === 'HEAD') && (pathname === '/local' || pathname.startsWith('/local/'))) {
+      const trailing = pathname.endsWith('/') ? pathname : pathname + '/';
+      const data = localPages.page(trailing);
+      if (data) {
+        addSecurityHeaders(res);
+        res.writeHead(pathname === trailing ? 200 : 301, pathname === trailing ? { 'Content-Type': 'text/html; charset=utf-8' } : { Location: trailing });
+        res.end(req.method === 'HEAD' || pathname !== trailing ? undefined : data);
+        return;
+      }
+    }
     if ((req.method === 'GET' || req.method === 'HEAD') && pathname.startsWith(servicePages.HUB)) {
       const row = servicePages.byPath.get(pathname);
       if (row || pathname === servicePages.HUB) {
@@ -1112,8 +1123,8 @@ const server = http.createServer(async (req, res) => {
       let data = ext === '.html' && pathname !== '/index.html' && pathname !== '/chat.html'
         ? fs.readFileSync(filePath, 'utf8').replace(/<\/head>/i, '<link rel="stylesheet" href="/topshield-theme.css?v=1">\n</head>')
         : fs.readFileSync(filePath);
-      if (pathname === '/sitemap.xml') data = servicePages.withSitemapRoutes(data.toString('utf8'));
-      if (ext === '.html') data = servicePages.withRelatedService(pathname, data);
+      if (pathname === '/sitemap.xml') data = localPages.addToSitemap(servicePages.withSitemapRoutes(data.toString('utf8')));
+      if (ext === '.html') data = servicePages.withRelatedService(pathname, data, localPages.fromCostPath(pathname));
       addSecurityHeaders(res);
       res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
       res.end(data);
