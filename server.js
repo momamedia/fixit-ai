@@ -39,6 +39,28 @@ function loadEnv() {
 }
 
 const env = loadEnv();
+const standaloneLander = (() => {
+  if (!env.STANDALONE_LANDER_CONFIG) return null;
+  try {
+    const { host, path: route, phones } = JSON.parse(env.STANDALONE_LANDER_CONFIG);
+    const keys = ['garage','water','hvac','electrical','pest','appliance','plumbing'];
+    if (host !== 'topshieldhome.com' || typeof route !== 'string' ||
+        !/^\/[A-Z][A-Z0-9]{1,20}$/.test(route) || !phones ||
+        !keys.every(k => typeof phones[k] === 'string' && /^\+1[0-9]{10}$/.test(phones[k])) ||
+        new Set(keys.map(k => phones[k])).size !== keys.length) return null;
+    let html = fs.readFileSync(path.join(ROOT, 'standalone-lander.html'), 'utf8');
+    for (const k of keys) {
+      const n = phones[k];
+      const label = `(${n.slice(2, 5)}) ${n.slice(5, 8)}-${n.slice(8)}`;
+      html = html.replaceAll(`%%PHONE_${k}%%`, n).replaceAll(`%%DISPLAY_${k}%%`, label);
+    }
+    if (/%%(?:PHONE|DISPLAY)_/.test(html)) return null;
+    return { host, path: route, data: Buffer.from(html, 'utf8') };
+  } catch (_) {
+    console.warn('Standalone landing page disabled: invalid configuration or missing template.');
+    return null;
+  }
+})();
 const PORT = parseInt(env.PORT || process.env.PORT || '3000', 10);
 
 const CFG = {
@@ -926,6 +948,21 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+
+    // This optional page has no public navigation or sitemap entry.
+    const lander = standaloneLander;
+    if (lander && url.pathname === lander.path && req.headers.host === lander.host &&
+        (req.method === 'GET' || req.method === 'HEAD')) {
+      const data = lander.data;
+      addSecurityHeaders(res);
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Length': data.length,
+        'X-Robots-Tag': 'noindex, nofollow',
+      });
+      res.end(req.method === 'HEAD' ? undefined : data);
+      return;
+    }
 
     // API: health
     if (url.pathname === '/api/health') {
