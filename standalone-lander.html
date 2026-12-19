@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>TopShield Home — Home Services Done Right</title>
+<meta content="Browse TopShield Home service information and call the available service lines." name="description"/>
+
+<meta content="noindex, nofollow" name="robots"/>
+<!-- Open Graph / social share -->
+<meta content="website" property="og:type"/>
+<meta content="TopShield Home — Home Services Done Right" property="og:title"/>
+<meta content="Browse TopShield Home service information and call the available service lines." property="og:description"/>
+
+<meta content="TopShield Home" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="TopShield Home — Home Services Done Right" name="twitter:title"/>
+<meta content="Browse TopShield Home service information and call the available service lines." name="twitter:description"/>
+<meta content="@TopShieldHS" name="twitter:site"/>
+<!-- Organization structured data -->
+
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f4f7fa;
+      --text: #14243a;
+      --text-2: #5e6b7c;
+      --blue: #1769aa;
+      --blue-dark: #105486;
+      --green: #159447;
+      --line: #d2d2d7;
+      --radius: 18px;
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); line-height: 1.47; background: var(--bg); font-size: 17px; -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid rgba(0,113,227,.5); outline-offset: 2px; border-radius: 6px; }
+    .container { width: min(980px, 88%); margin-inline: auto; }
+    #services, #cost, #all-services { scroll-margin-top: 68px; }
+
+
+    /* ===== Nav (frosted) ===== */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 52px; padding: 0 22px;
+      background: rgba(251,251,253,.8);
+      -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 19px; letter-spacing: -.01em; color: var(--text); }
+    .brand .logo { width: auto; height: auto; border-radius: 0; background: transparent; display: inline; color: var(--text); font-size: 19px; }
+    .brand em { font-style: normal; color: var(--text-2); }
+    .topbar-right { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+    .online { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); font-weight: 500; }
+    .online .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .online .dot { animation: online-dot-pulse 1.8s ease-in-out infinite; transform-origin: center; }
+    @keyframes online-dot-pulse {
+      0%, 100% { opacity: .65; transform: scale(.82); box-shadow: 0 0 0 0 rgba(52,199,89,.35); }
+      50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 4px rgba(52,199,89,0); }
+    }
+    .btn-link { background: var(--blue); border: 0; color: #fff; font-weight: 500; font-size: 13px; cursor: pointer; padding: 6px 14px; border-radius: 980px; font-family: var(--font); }
+    .btn-link:hover { background: var(--blue-dark); text-decoration: none; }
+
+    /* ===== Hero ===== */
+    .hero { background: var(--bg-alt); padding: 56px 0 72px; }
+    .hero .chat-box { position: relative; width: min(980px, 88%); height: 560px; margin: 28px auto 0; display: flex; flex-direction: column; background: var(--bg); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 30px rgba(0,0,0,.07); }
+    .hero-copy { text-align: center; max-width: 820px; margin: 0 auto; padding: 8px 24px 0; }
+    .hero-copy h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; color: var(--text); margin-bottom: 18px; }
+    .hero-copy h1 .nowrap { white-space: nowrap; }
+    .hero-copy h1 .hl { background: linear-gradient(92deg, var(--blue) 10%, #5ac8fa 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .hero-copy .lead { color: var(--text-2); font-size: 21px; line-height: 1.4; letter-spacing: .01em; max-width: 62ch; margin: 0 auto 32px; }
+    .hero-copy .hero-stats { display: flex; gap: 56px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .hero-copy .stat .num { font-size: 40px; font-weight: 600; letter-spacing: -.02em; color: var(--text); line-height: 1.1; }
+    .hero-copy .stat .lbl { font-size: 14px; color: var(--text-2); }
+
+    /* ===== Sections ===== */
+    section { padding: 110px 0; }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+    .section-head h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; color: var(--text); margin-bottom: 14px; }
+    .section-head p { color: var(--text-2); font-size: 19px; line-height: 1.5; }
+
+    /* ===== Services ===== */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .svc { border-radius: var(--radius); padding: 28px 24px; position: relative; overflow: hidden; background-size: cover; background-position: center top; }
+    .svc .icon { display: none; }
+    .svc-photo { width: 100%; height: 156px; margin: -28px -24px 18px; width: calc(100% + 48px); overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: #e9eef2; }
+    .svc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; animation: service-photo-slide 12s ease-in-out infinite alternate; }
+    @keyframes service-photo-slide { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.12) translateX(-2.5%); } }
+    @media (max-width: 720px) {
+      .svc-photo { height: 190px; margin: -22px -18px 16px; width: calc(100% + 36px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .svc-photo img { animation: none; } }
+    .svc h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 8px; line-height: 1.2; }
+    .svc p { font-size: 15px; color: var(--text-2); line-height: 1.45; }
+    .svc .flag { display: inline-block; font-size: 12px; font-weight: 700; color: #0056b3; background: rgba(0,113,227,.1); padding: 3px 10px; border-radius: 980px; margin-bottom: 10px; }
+    /* Background illustrations for each service (flat SVG art behind the content) */
+    .svc.il { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/garage-door.svg'); }
+    .svc.il.garage { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/garage-door.svg'); }
+    .svc.il.water { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/water-damage.svg'); }
+    .svc.il.locksmith { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/locksmith.svg'); }
+    .svc.il.hvac { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/hvac.svg'); }
+    .svc.il.electrical { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/electrical.svg'); }
+    .svc.il.windows { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/windows.svg'); }
+    .svc.il.pest { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/pest-control.svg'); }
+    .svc.il.gutters { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/gutters.svg'); }
+    .svc.il.roofing { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/roofing.svg'); }
+    .svc.il.siding { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/siding.svg'); }
+    .svc.il.toilet { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/portable-toilet.svg'); }
+    .svc.il.appliance { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/appliance-repair.svg'); }
+    .svc.il.plumbing { background-image: linear-gradient(rgba(255,255,255,.70), rgba(255,255,255,.94)), url('/images/services/plumbing.svg'); }
+    /* Service cards that have a direct phone number / can be called */
+    .svc.callable { position: relative; }
+    .svc.callable::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--green); border-radius: var(--radius) var(--radius) 0 0; }
+    .call-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 12px; font-weight: 700; color: #0b6b2f; background: rgba(52,199,89,.15); padding: 4px 11px; border-radius: 980px; }
+    .svc-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 18px; padding: 12px 16px; min-height: 48px; border-radius: 999px; background: var(--green); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 7px rgba(0,0,0,.10); }
+    .svc-call:hover { background: #2cb34e; color: #fff; text-decoration: none; }
+    .svc-site-link { display: block; width: fit-content; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; }
+    .svc-site-link:hover { text-decoration: underline; }
+    /* Small pulsing status-style dot inside each call button */
+    .svc-call { animation: none; }
+    .svc-call::before {
+      content: "";
+      display: inline-block;
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #b9f6ca;
+      box-shadow: 0 0 0 2px rgba(21,148,71,.28);
+      animation: call-dot-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes call-dot-pulse {
+      0%, 100% { opacity: .65; transform: scale(.82); box-shadow: 0 0 0 0 rgba(52,199,89,.55); }
+      50% { opacity: 1; transform: scale(1.12); box-shadow: 0 0 0 4px rgba(52,199,89,0); }
+    }
+
+    /* ===== Cost calculator ===== */
+    .cost-calc { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; background: #fff; border-radius: var(--radius); padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .cost-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+    .cost-fields label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .cost-fields select, .cost-fields input { width: 100%; font-family: var(--font); font-size: 16px; padding: 11px 13px; border: 1px solid #d2d2d7; border-radius: 12px; background: #fff; color: var(--text); }
+    .cost-result { background: var(--bg-alt); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; justify-content: center; }
+    .cost-amount { font-size: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
+    .cost-note { font-size: 14px; color: var(--text-2); margin: 6px 0 16px; }
+    .cost-result .btn-primary { display: inline-block; text-align: center; background: var(--blue); color: #fff; border-radius: 980px; padding: 11px 20px; font-size: 15px; font-weight: 500; }
+    .cost-result .btn-primary:hover { background: var(--blue-dark); text-decoration: none; }
+    @media (max-width: 860px) { .cost-calc { grid-template-columns: 1fr; } .cost-fields { grid-template-columns: 1fr; } }
+
+    .all-services { background: var(--bg-alt); }
+    .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cat { background: var(--bg); border-radius: var(--radius); padding: 28px; }
+    .cat h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 16px; }
+    .cat ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
+    .cat li { font-size: 14px; color: var(--text-2); position: relative; padding-left: 14px; }
+    .cat li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+    .cat .more { grid-column: 1 / -1; font-size: 14px; color: var(--text-2); margin-top: 4px; }
+
+    /* ===== How it works ===== */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step { text-align: left; padding: 30px 26px; border-radius: var(--radius); background: var(--bg-alt); }
+    .step .n { font-size: 15px; font-weight: 600; color: var(--blue); margin-bottom: 12px; }
+    .step h4 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 8px; }
+    .step p { color: var(--text-2); font-size: 15px; line-height: 1.45; }
+
+    /* ===== Value props ===== */
+    .value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .value { background: var(--bg); border-radius: var(--radius); padding: 28px 24px; }
+    .value .icon { display: none; }
+    .value h4 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: var(--text); margin-bottom: 8px; }
+    .value p { font-size: 15px; color: var(--text-2); line-height: 1.45; }
+
+    /* ===== AI Chat (Messages-style) ===== */
+    .chat-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 28px clamp(16px, 3vw, 36px); display: flex; flex-direction: column; gap: 14px; background: var(--bg); }
+    .msg { display: flex; gap: 10px; }
+    .msg .avatar { display: none; }
+    .msg.user { justify-content: flex-end; }
+    .bubble { max-width: 72%; padding: 12px 16px; border-radius: 18px; font-size: 16px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+    .msg.assistant .bubble { background: var(--bg-alt); color: #000; border-bottom-left-radius: 6px; }
+    .msg.user .bubble { background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+    .typing { display: inline-flex; gap: 4px; align-items: center; padding: 2px 0; }
+    .typing i { width: 8px; height: 8px; border-radius: 50%; background: #c7c7cc; animation: blink 1.2s infinite; }
+    .typing i:nth-child(2) { animation-delay: .2s; }
+    .typing i:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 0%,80%,100% { opacity: .35; } 40% { opacity: 1; } }
+    .callcard { background: var(--bg-alt); border-radius: 18px; padding: 16px 18px; max-width: 72%; }
+    .callcard h5 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .callcard p { font-size: 14px; color: var(--text-2); margin-bottom: 12px; }
+    .callcard a { display: inline-block; background: var(--blue); color: #fff; font-weight: 500; font-size: 14px; padding: 9px 18px; border-radius: 980px; }
+    .callcard a:hover { background: var(--blue-dark); text-decoration: none; }
+    .callcard.bridge { background: #e9f9ee; }
+    .callcard.bridge h5 { color: #1d7a35; }
+    .callcard.bridge a { background: var(--green); }
+    .callcard.bridge a:hover { background: #2cb34e; }
+    .chat-composer { display: flex; align-items: flex-end; gap: 10px; padding: 14px 18px 18px; border-top: 1px solid rgba(0,0,0,.09); background: var(--bg); }
+    .chat-composer textarea { flex: 1; border: 1px solid var(--line); border-radius: 980px; padding: 11px 20px; font-size: 16px; font-family: inherit; resize: none; max-height: 120px; outline: none; background: var(--bg); color: var(--text); }
+    .chat-composer textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,113,227,.12); }
+    .chat-send { background: var(--blue); color: #fff; border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 17px; cursor: pointer; flex-shrink: 0; }
+    .chat-send:hover { background: var(--blue-dark); }
+    .chat-send:disabled { background: #d8d8dd; color: #fff; }
+
+    /* ===== Reviews ===== */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .testi { background: var(--bg-alt); border-radius: var(--radius); padding: 30px 26px; }
+    .testi .stars { color: #b0b0b5; letter-spacing: 2px; margin-bottom: 14px; font-size: .9rem; }
+    .testi p { font-size: 16px; margin-bottom: 18px; color: var(--text); }
+    .testi .who { font-weight: 600; color: var(--text); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+    .testi .who .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--line); color: var(--text); display: grid; place-items: center; font-size: .8rem; }
+
+    /* ===== Footer ===== */
+    .site-footer { background: var(--bg-alt); color: var(--text-2); padding: 48px 0 34px; font-size: 13px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 36px; }
+    .footer-brand .brand { color: var(--text); margin-bottom: 12px; font-size: 17px; }
+    .footer-brand .brand .logo { width: auto; height: auto; font-size: 17px; }
+    .footer-brand p { font-size: 13px; max-width: 32ch; }
+    .site-footer h5 { color: var(--text); font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+    .site-footer ul { list-style: none; display: grid; gap: 9px; }
+    .site-footer ul a { color: #0056b3; font-size: 13px; }
+    .site-footer ul a:hover { color: var(--text); text-decoration: underline; }
+    .footer-bottom { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--text-2); }
+    .footer-bottom a { color: #0056b3; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .online .dot { animation: none; }
+      .typing i { animation: none; opacity: .6; }
+      .svc-call::before { animation: none; }
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .value-grid { grid-template-columns: repeat(2, 1fr); }
+      .cats { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 80px 0; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 32px, 560px); }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .svc { padding: 22px 18px; border-radius: 16px; }
+      .svc h3 { font-size: 20px; }
+      .svc p { font-size: 15px; }
+      .svc-call { display: flex; width: 100%; min-height: 50px; margin-top: 14px; font-size: 16px; border-radius: 12px; }
+      .steps { grid-template-columns: 1fr; }
+      .cats { grid-template-columns: 1fr; gap: 12px; }
+      .cat { padding: 22px 18px; }
+      .cat ul { grid-template-columns: 1fr; gap: 10px; }
+      .cat li { font-size: 15px; }
+      .hero { padding: 30px 0 38px; }
+      .hero-copy { padding: 0 8px; }
+      .hero-copy h1 { font-size: clamp(27px, 7vw, 34px); line-height: 1.1; }
+      .hero-copy .lead { font-size: 17px; margin-bottom: 22px; }
+      .hero-copy .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+      .hero-copy .stat .num { font-size: clamp(22px, 6vw, 28px); }
+      .hero-copy .stat .lbl { font-size: 11px; line-height: 1.25; }
+      .section-head { margin-bottom: 28px; }
+      section { padding: 54px 0; }
+      .section-head h2 { font-size: 30px; }
+      .section-head p { font-size: 16px; }
+      .cost-calc { padding: 18px; gap: 16px; }
+      .cost-fields { gap: 12px; }
+      .cost-fields select, .cost-fields input { min-height: 48px; }
+      .cost-result { padding: 18px; }
+      .cost-result .btn-primary { display: block; min-height: 48px; padding: 13px 16px; }
+      .topbar { min-height: 52px; height: auto; padding: max(10px, env(safe-area-inset-top)) 16px 10px; }
+      .topbar-right { gap: 18px; }
+      .topbar-right a, .online { font-size: 14px !important; }
+      .footer-grid { gap: 22px 16px; }
+      .site-footer { padding-bottom: 24px; }
+    }
+    @media (max-width: 380px) {
+      .topbar-right { gap: 12px; }
+      .topbar-right a, .online { font-size: 12px !important; }
+      .svc { padding-inline: 16px; }
+    }
+
+    /* ===== TopShield Roofing-inspired brand system ===== */
+    .topbar { min-height: 76px; height: auto; padding: 12px max(5.5%, 24px); background: rgba(255,255,255,.96); border-bottom: 1px solid #e7edf2; gap: 24px; }
+    .brand { flex: 0 0 auto; gap: 11px; color: #14243a; font-size: 21px; font-weight: 800; letter-spacing: -.035em; }
+    .brand em { color: #1769aa; font-style: normal; font-weight: 800; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 10px; background: #142f4d; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.04em; }
+    .topbar-right { display: flex; align-items: center; gap: clamp(12px, 2vw, 25px); }
+    .topbar-right a { color: #24374d; font-size: 14px; font-weight: 650; white-space: nowrap; }
+    .topbar-right a:hover { color: #1769aa; text-decoration: none; }
+    .topbar-right .nav-call { color: #fff; background: #159447; border-radius: 7px; padding: 12px 18px; box-shadow: 0 5px 14px rgba(21,148,71,.16); }
+    .topbar-right .nav-call:hover { background: #10783a; color: #fff; }
+    .hero { background: #f3f6f9; padding: 56px 0 62px; }
+    .hero-layout { max-width: 620px; }
+    .hero-copy { max-width: 620px; margin: 0; padding: 0; text-align: left; }
+    .hero-eyebrow { color: #1769aa; font-size: 12px; font-weight: 800; letter-spacing: .16em; margin-bottom: 17px; }
+    .hero-copy h1 { color: #14243a; font-size: clamp(42px, 5.2vw, 66px); line-height: 1.02; letter-spacing: -.045em; font-weight: 850; margin-bottom: 22px; }
+    .hero-copy h1 .hl { background: none; color: #1769aa; -webkit-text-fill-color: #1769aa; }
+    .hero-copy .lead { color: #5e6b7c; font-size: 18px; line-height: 1.65; max-width: 54ch; margin: 0 0 28px; letter-spacing: 0; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .hero-primary { display: inline-flex; align-items: center; gap: 14px; padding: 15px 21px; border-radius: 7px; background: #159447; color: #fff; font-size: 15px; font-weight: 750; box-shadow: 0 7px 18px rgba(21,148,71,.17); }
+    .hero-primary:hover { background: #10783a; color: #fff; text-decoration: none; }
+    .hero-primary span { font-size: 20px; line-height: 1; }
+    .hero-phone { display: grid; gap: 1px; color: #5e6b7c; font-size: 12px; font-weight: 600; }
+    .hero-phone strong { color: #14243a; font-size: 17px; }
+    .hero-phone:hover { text-decoration: none; color: #1769aa; }
+    .hero-assurance { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 25px; color: #536477; font-size: 12px; font-weight: 650; }
+    .hero-assurance span { color: #159447; font-weight: 900; }
+    .section-head h2 { color: #14243a; }
+    .section-head p { color: #5e6b7c; }
+    .svc { background-color: #fff; border: 1px solid #e5ebf0; box-shadow: 0 5px 18px rgba(20,36,58,.045); }
+    .svc.callable::after { background: #159447; }
+    .svc-call { background: #159447; border-radius: 7px; box-shadow: none; }
+    /* Make every visible status indicator pulse in green. */
+    .svc-call::before {
+      background: #8dffad;
+      box-shadow: 0 0 0 2px rgba(141,255,173,.28);
+    }
+    @keyframes call-dot-pulse {
+      0%, 100% { opacity: .72; transform: scale(.84); box-shadow: 0 0 0 0 rgba(141,255,173,.48); }
+      50% { opacity: 1; transform: scale(1.16); box-shadow: 0 0 0 4px rgba(141,255,173,0); }
+    }
+    @keyframes green-status-pulse {
+      0%, 100% { opacity: .7; transform: scale(.86); box-shadow: 0 0 0 0 rgba(21,148,71,.35); }
+      50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 4px rgba(21,148,71,0); }
+    }
+    .svc-call:hover { background: #10783a; }
+    .svc-site-link { color: #1769aa; }
+    .all-services { background: #f3f6f9; }
+    .cat, .value { border: 1px solid #e5ebf0; box-shadow: 0 5px 18px rgba(20,36,58,.035); }
+    .step { background: #f3f6f9; }
+    .site-footer { background: #14243a; color: #d6e0e9; }
+    .site-footer h5, .footer-brand .brand, .footer-brand .brand em { color: #fff; }
+    .site-footer ul a, .footer-bottom a { color: #a9d1f1; }
+    .footer-bottom { border-color: rgba(255,255,255,.18); color: #c1cfdb; }
+    @media (max-width: 900px) {
+      .topbar { padding-inline: 22px; flex-wrap: wrap; }
+      .topbar-right { gap: 14px; }
+      .hero-layout { grid-template-columns: 1fr 1fr; gap: 26px; }
+      .hero-copy h1 { font-size: clamp(36px, 5vw, 48px); }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: max(10px, env(safe-area-inset-top)) 16px 12px; gap: 12px; }
+      .brand { font-size: 19px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .topbar-right { width: 100%; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; gap: 18px; }
+      .topbar-right a { font-size: 13px !important; }
+      .topbar-right .nav-call { padding: 9px 13px; }
+      .hero { padding: 34px 0 40px; }
+      .hero-copy { text-align: left; padding: 0; }
+      .hero-eyebrow { font-size: 11px; margin-bottom: 13px; }
+      .hero-copy h1 { font-size: clamp(39px, 10vw, 50px); line-height: 1.03; margin-bottom: 16px; }
+      .hero-copy .lead { font-size: 16px; line-height: 1.55; margin-bottom: 20px; }
+      .hero-actions { align-items: stretch; gap: 14px; }
+      .hero-primary { justify-content: center; min-height: 50px; }
+      .hero-phone { justify-content: center; }
+      .hero-assurance { font-size: 11px; margin-top: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-primary, .nav-call { transition: none; }
+    }
+
+    /* TopShield Home: emerald appearance refresh */
+    :root {
+      --bg-alt: #f5f7f6;
+      --text: #1d1d1f;
+      --text-2: #52525b;
+      --blue: #065f46;
+      --blue-dark: #064e3b;
+      --green: #047857;
+      --line: #dce6e0;
+      --radius: 20px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+    :focus-visible { outline: 3px solid #0a9068; outline-offset: 4px; }
+    #services, #cost, #all-services, #why, #how { scroll-margin-top: 76px; }
+
+    .topbar {
+      min-height: 68px;
+      padding: 10px max(calc((100% - 1120px) / 2), 24px);
+      background: rgba(255,255,255,.97);
+      border-color: #e3ebe6;
+      flex-wrap: nowrap;
+    }
+    .topbar-name { white-space: nowrap; color: var(--text); font-size: 19px; font-weight: 780; letter-spacing: -.035em; }
+    .topbar-name span { color: var(--blue); }
+    .topbar-right { gap: clamp(14px, 2vw, 26px); }
+    .topbar-right a { color: var(--text-2); font-weight: 590; }
+    .topbar-right a:hover { color: var(--blue); }
+    .topbar-right .nav-call, .hero-primary, .svc-call {
+      background: var(--green); color: #fff; border-radius: 999px;
+    }
+    .topbar-right .nav-call, .hero-primary { box-shadow: 0 6px 18px rgba(4,120,87,.19); }
+    .topbar-right .nav-call:hover, .hero-primary:hover, .svc-call:hover { background: var(--blue); color: #fff; }
+    .topbar-toggle { display: none; }
+
+    .hero {
+      background: radial-gradient(ellipse at top right, #e8faf1 0, transparent 54%), #fbfcfb;
+      border-bottom: 1px solid #e6eee9;
+      padding: 68px 0 72px;
+    }
+    .hero-layout { width: min(1120px, 88%); max-width: none; }
+    .hero-copy { max-width: 670px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #a5ead0;
+      background: #ebfbf3; color: var(--blue); font-weight: 760; letter-spacing: .09em;
+    }
+    .hero-eyebrow::before { content: ''; width: 7px; height: 7px; background: #00956a; border-radius: 50%; }
+    .hero-copy h1 { color: var(--text); font-size: clamp(50px, 6.2vw, 76px); font-weight: 780; letter-spacing: -.055em; line-height: 1.01; }
+    .hero-copy h1 .hl { color: var(--blue); -webkit-text-fill-color: var(--blue); }
+    .hero-copy .lead, .hero-phone, .hero-assurance { color: var(--text-2); }
+    .hero-phone { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 18px; }
+    .hero-phone strong { color: var(--text); font-size: 15px; }
+    .hero-phone:hover, .hero-phone:hover strong { color: var(--blue); }
+    .hero-assurance span { color: var(--green); margin-inline-end: 7px; }
+    .hero-assurance span:nth-of-type(2) { margin-inline-start: 16px; }
+    .hero-assurance { display: block; line-height: 1.75; }
+    .section-head h2 { color: var(--text); font-weight: 730; letter-spacing: -.043em; }
+    .section-head p { color: var(--text-2); }
+    .svc, .cat, .value { border-color: #dce8e1; box-shadow: 0 4px 18px rgba(6,78,59,.045); }
+    .svc.callable::after { background: #047857; }
+    .svc .flag { background: #e7f8ef; color: var(--blue); }
+    .svc-site-link { color: var(--blue); }
+    .all-services, .step { background: var(--bg-alt); }
+    .site-footer { background: #102d25; color: #deeee6; }
+    .site-footer ul a, .footer-bottom a { color: #b8eed7; }
+    .footer-bottom { color: #d4e6dd; }
+
+    @media (max-width: 880px) {
+      .topbar { min-height: 64px; padding: max(8px, env(safe-area-inset-top)) 18px 8px; flex-wrap: wrap; gap: 8px; }
+      .topbar-right { width: 100%; margin: 0; padding-bottom: 0; overflow-x: visible; flex-wrap: wrap; }
+      .topbar.is-menu-ready .topbar-toggle {
+        display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto;
+        border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--text);
+        cursor: pointer;
+      }
+      .topbar.is-menu-ready .topbar-toggle:hover, .topbar.is-menu-ready .topbar-toggle[aria-expanded='true'] { background: #ebfbf3; color: var(--blue); }
+      .topbar.is-menu-ready .topbar-right {
+        display: none; position: absolute; top: 100%; inset-inline: 10px; width: auto;
+        padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 14px 34px rgba(6,78,59,.14); max-height: calc(100dvh - 80px); overflow-y: auto;
+      }
+      .topbar.is-menu-ready .topbar-toggle[aria-expanded='true'] + .topbar-right { display: grid; gap: 4px; }
+      .topbar.is-menu-ready .topbar-right a { display: flex; align-items: center; min-height: 44px; padding: 8px 13px; border-radius: 10px; }
+      .topbar.is-menu-ready .topbar-right a:not(.nav-call):hover { background: #effaf4; }
+      .topbar.is-menu-ready .topbar-right .nav-call { justify-self: start; margin: 4px; padding-inline: 16px; border-radius: 999px; }
+    }
+    #services > .container { width: min(1120px, 88%); }
+    @media (min-width: 1060px) {
+      .svc-call { padding-inline: 12px; font-size: 14px; }
+    }
+    @media (max-width: 360px) {
+      .value-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .hero { padding: 38px 0 39px; }
+      .hero-layout { width: calc(100% - 36px); }
+      .hero-copy h1 { font-size: clamp(35px, 9.9vw, 48px); line-height: 1.035; }
+      .hero-eyebrow { font-size: 10px; margin-bottom: 17px; }
+      .hero-actions { align-items: flex-start; gap: 12px; }
+      .hero-assurance { margin-top: 20px; }
+      .hero-assurance span:nth-of-type(2) { margin-inline-start: 8px; }
+    }
+    .svc h3 a { color: inherit; text-decoration: underline; text-decoration-color: #9cc6b6; text-underline-offset: .19em; }
+    .svc h3 a:hover { color: var(--green); }
+
+    #services .svc { scroll-margin-top: 84px; }
+    .aj-disclosures { margin-top:24px; max-width:100ch; font-size:14px; line-height:1.55; color:var(--text-2); }
+    .aj-disclosures p + p { margin-top:8px; }
+    .aj-legal { padding-top:10px; }
+    .aj-legal details { margin-top:12px; scroll-margin-top:95px; }
+    .aj-legal summary { cursor:pointer; font-weight:700; }
+    .aj-legal h3 { margin-top:14px; }
+    .aj-legal p, .aj-legal li { margin-top:7px; }
+    .aj-legal ul { padding-left:1.5rem; }
+    </style>
+</head>
+<body id="top">
+<!-- Header -->
+<header class="topbar">
+<div class="topbar-name">TopShield <span>Home</span></div>
+<button aria-controls="topbar-navigation" aria-expanded="false" aria-label="Menu" class="topbar-toggle" type="button">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="20"><path d="M5 7h14M5 12h14M5 17h14"></path></svg>
+</button>
+<nav aria-label="Main navigation" class="topbar-right" id="topbar-navigation">
+<a href="#services">Services</a>
+<a href="#why">Why TopShield</a>
+<a href="#how">How it works</a>
+
+
+<a href="#cost">Costs</a><a class="nav-call" href="#services">Explore Services</a>
+</nav>
+</header>
+<script>
+    (() => {
+      const header = document.querySelector('.topbar');
+      const toggle = header.querySelector('.topbar-toggle');
+      const nav = header.querySelector('#topbar-navigation');
+      const compact = window.matchMedia('(max-width: 880px)');
+      const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+      const open = state => toggle.setAttribute('aria-expanded', String(state));
+      toggle.addEventListener('click', () => open(!isOpen()));
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a') && compact.matches) open(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen()) { open(false); toggle.focus(); }
+      });
+      document.addEventListener('click', event => {
+        if (isOpen() && !header.contains(event.target)) open(false);
+      });
+      compact.addEventListener('change', () => {
+        if (compact.matches && nav.contains(document.activeElement)) toggle.focus();
+        open(false);
+      });
+      header.classList.add('is-menu-ready');
+    })();
+  </script>
+<main>
+<!-- Hero inspired by TopShield Roofing -->
+<section class="hero">
+<div class="hero-layout container">
+<div class="hero-copy">
+<div class="hero-eyebrow">YOUR HOME. OUR COMMITMENT.</div>
+<h1>Home services.<br/><span class="hl">Done right.</span><br/>That's TopShield.</h1>
+<p class="lead">From urgent repairs to home improvements, browse home services and call the available service line directly.</p>
+<div class="hero-actions">
+<a class="hero-primary" href="#services">Explore Home Services →</a>
+<a class="hero-phone" href="#cost">Planning a project? <strong>Estimate the cost →</strong></a>
+</div>
+<div class="hero-assurance">✓ Direct service lines   ✓ For residential requests</div>
+</div>
+</div>
+</section>
+<!-- Popular services -->
+<section id="services">
+<div class="container">
+<div class="section-head">
+<h2>Popular home services</h2>
+<p>Tap a number below to call. Available services vary by ZIP code.</p>
+</div>
+<div class="services-grid">
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="svc callable il garage" id="call-garage">
+<div class="svc-photo"><img alt="Technician repairing a garage door" decoding="async" loading="lazy" src="/images/services/card-photos/garage-door.jpg"/></div><div class="icon">🛠️</div><h3>Garage Door Repair</h3><p>Springs, openers, panels &amp; full replacements.</p><a aria-label="Call Garage Door Repair at %%DISPLAY_garage%%" class="svc-call" href="tel:%%PHONE_garage%%">Call %%DISPLAY_garage%%</a></div><div class="svc callable il water" id="call-water">
+<div class="svc-photo"><img alt="Technician drying a water-damaged living room" decoding="async" loading="lazy" src="/images/services/card-photos/water-damage.jpg"/></div><div class="icon">💧</div><h3>Water Damage Restoration</h3><p>Extraction, drying, mold prevention &amp; rebuild.</p><a aria-label="Call Water Damage Restoration at %%DISPLAY_water%%" class="svc-call" href="tel:%%PHONE_water%%">Call %%DISPLAY_water%%</a></div><div class="svc callable il hvac" id="call-hvac">
+<div class="svc-photo"><img alt="Technician servicing an outdoor air-conditioning unit" decoding="async" loading="lazy" src="/images/services/card-photos/hvac.jpg"/></div><div class="icon">❄️</div><h3>HVAC Installation</h3><p>Heating &amp; cooling installs, repairs, ductwork.</p><a aria-label="Call HVAC Installation at %%DISPLAY_hvac%%" class="svc-call" href="tel:%%PHONE_hvac%%">Call %%DISPLAY_hvac%%</a></div><div class="svc callable il electrical" id="call-electrical">
+<div class="svc-photo"><img alt="Electrician inspecting a residential electrical panel" decoding="async" loading="lazy" src="/images/services/card-photos/electrical.jpg"/></div><div class="icon">⚡</div><h3>Electrical &amp; Panels</h3><p>Breaker replacement, wiring, EV chargers.</p><a aria-label="Call Electrical &amp; Panels at %%DISPLAY_electrical%%" class="svc-call" href="tel:%%PHONE_electrical%%">Call %%DISPLAY_electrical%%</a></div><div class="svc callable il pest" id="call-pest">
+<div class="svc-photo"><img alt="Pest-control technician inspecting the exterior of a home" decoding="async" loading="lazy" src="/images/services/card-photos/pest-control.jpg"/></div><div class="icon">🐜</div><h3>Pest Control</h3><p>Rodents, insects, wildlife &amp; exclusion.</p><a aria-label="Call Pest Control at %%DISPLAY_pest%%" class="svc-call" href="tel:%%PHONE_pest%%">Call %%DISPLAY_pest%%</a></div><div class="svc callable il appliance" id="call-appliance">
+<div class="svc-photo"><img alt="Technician repairing a front-load washing machine" decoding="async" loading="lazy" src="/images/services/card-photos/appliance-repair.jpg"/></div><div class="icon">🔌</div><h3>Appliance Repair</h3><p>Dishwasher, fridge, washer &amp; dryer.</p><a aria-label="Call Appliance Repair at %%DISPLAY_appliance%%" class="svc-call" href="tel:%%PHONE_appliance%%">Call %%DISPLAY_appliance%%</a></div><div class="svc callable il plumbing" id="call-plumbing">
+<div class="svc-photo"><img alt="Plumber repairing pipes under a kitchen sink" decoding="async" loading="lazy" src="/images/services/card-photos/plumbing.jpg"/></div><div class="icon">🚿</div><h3>Plumbing</h3><p>Leaks, drains, water heaters &amp; pipes.</p>
+<a aria-label="Call Plumbing at %%DISPLAY_plumbing%%" class="svc-call" href="tel:%%PHONE_plumbing%%">Call %%DISPLAY_plumbing%%</a></div></div><aside aria-label="Service disclosures" class="aj-disclosures"><p>TopShield Home is a free service to assist homeowners in connecting with local service providers. All contractors and providers are independent, and TopShield Home does not warrant or guarantee any work performed. Homeowners are responsible for verifying that the contractor they hire has the licenses and insurance required for the work. Images are for illustration and do not identify the provider you may reach.</p><p>Same-day and 24/7 emergency services are subject to provider participation, location, technician availability, and demand. Availability is not guaranteed and may vary by market and appointment capacity.</p></aside>
+</div>
+</section>
+<!-- Cost calculator -->
+<section class="all-services" id="cost">
+<div class="container">
+<div class="section-head">
+<h2>What will it cost?</h2>
+<p>Pick a service and your city, enter the amount of work, and get an instant estimate.</p>
+</div>
+<div class="cost-calc">
+<div class="cost-fields">
+<div>
+<label for="ccService">Service</label>
+<select id="ccService"></select>
+</div>
+<div>
+<label for="ccCity">City</label>
+<select id="ccCity"></select>
+</div>
+<div>
+<label for="ccQty" id="ccQtyLabel">Hours needed</label>
+<input id="ccQty" min="0" step="any" type="number" value="2"/>
+</div>
+<div style="display:flex;align-items:flex-end">
+<span style="font-size:13px;color:var(--text-2)">Estimates use local labor rates for the city you pick.</span>
+</div>
+</div>
+<div class="cost-result">
+<div class="cost-amount" id="ccOut"> </div>
+<div class="cost-note" id="ccNote"></div>
+
+</div>
+</div>
+
+</div>
+</section>
+<!-- All services -->
+
+<!-- How it works -->
+<section id="how">
+<div class="container">
+<div class="section-head">
+<h2>How it works</h2>
+<p>From request to done, in three steps.</p>
+</div>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Choose your service</h3><p>Choose a service with a direct line above and have your ZIP code ready.</p></div>
+<div class="step"><div class="n">2</div><h3>Check local availability</h3><p>Enter your ZIP code when prompted. A local provider may be available for your request.</p></div>
+<div class="step"><div class="n">3</div><h3>Speak with a provider</h3><p>Confirm pricing, timing, licensing and insurance with the provider before booking.</p></div>
+</div>
+</div>
+</section>
+<!-- Value props -->
+<section class="all-services" id="why">
+<div class="container">
+<div class="section-head">
+<h2>What to know before calling</h2>
+</div>
+<div class="value-grid">
+<div class="value"><div class="icon">✅</div><h3>Residential services</h3><p>These lines are for residential requests, not commercial work.</p></div>
+<div class="value"><div class="icon">💰</div><h3>Independent providers</h3><p>Providers are independent. TopShield Home does not warrant or guarantee their work.</p></div>
+<div class="value"><div class="icon">⚡</div><h3>Availability varies</h3><p>Same-day and 24/7 emergency service depend on location, local providers, technician availability and demand. Service is not guaranteed.</p></div>
+<div class="value"><div class="icon">🛡️</div><h3>Confirm the details</h3><p>Before hiring, verify the provider has the licenses and insurance required for your job.</p></div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="brand" href="#top">
+<span>TopShield Home</span>
+</a>
+<p>A free service to help homeowners connect with independent local service providers.</p>
+<p style="margin-top:10px;font-size:13px;line-height:1.5">TopShield Home<br/>6920 S Cimarron Rd, Suite 100<br/>Las Vegas, NV 89113, USA</p>
+</div>
+<div>
+<h5>Services</h5>
+<ul>
+
+
+
+
+
+
+<li><a href="#services">Call a service</a></li>
+<li><a href="#call-garage">Garage Door Repair</a></li><li><a href="#call-water">Water Damage Restoration</a></li><li><a href="#call-hvac">HVAC Installation</a></li><li><a href="#call-electrical">Electrical &amp; Panels</a></li><li><a href="#call-pest">Pest Control</a></li><li><a href="#call-appliance">Appliance Repair</a></li><li><a href="#call-plumbing">Plumbing</a></li></ul>
+</div>
+<div>
+<h5>Company</h5>
+<ul>
+<li><a href="#why">Why us</a></li>
+<li><a href="#how">How it works</a></li>
+
+</ul>
+</div>
+<div>
+<h5>Get help</h5>
+<ul>
+<li><a href="#services">Call a service</a></li>
+
+<li><a href="#aj-privacy">Privacy Policy</a></li>
+<li><a href="#aj-terms">Terms of Service</a></li>
+<li><a href="#services">Find the right service</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> TopShield Home. All rights reserved.</span>
+<span><a href="#aj-privacy">Privacy Policy</a>  |  <a href="#aj-terms">Terms of Service</a></span>
+</div>
+<div class="footer-bottom" style="border-top:0;padding-top:10px;justify-content:center;text-align:center;">
+<span>TopShield Home<br/>6920 S Cimarron Rd, Suite 100<br/>Las Vegas, NV 89113, USA</span>
+</div>
+<div class="aj-legal"><details id="aj-privacy"><summary>Privacy Policy</summary><p class="lede">This Privacy Policy explains how Top Shield Home Services collects, uses, and shares information when you visit our website or contact a home service provider.</p><p style="margin-top:12px;font-size:14px;color:var(--text-2)">Last updated: November 16, 2026</p><div class="wrap">
+<p>Top Shield Home Services ("we," "us," or "our") provides information about home service categories and contact options. This policy describes how information may be handled when you use our website.</p>
+<h3>Information we collect</h3>
+<p>We collect information you choose to provide, including:</p>
+<ul>
+<li><strong>Information you provide</strong> when you contact us, such as your name, phone number, email address, or the details of your inquiry.</li>
+<li><strong>Basic usage information</strong> that websites typically receive, such as browser type, device information, pages viewed, and approximate location, which may be collected through logs or similar technologies.</li>
+</ul>
+<h3>How we use information</h3>
+<ul>
+<li>To understand your request and match you with an appropriate home service or professional.</li>
+<li>To contact you or help a service provider contact you about the request you submitted.</li>
+<li>To operate, improve, and secure our website and services.</li>
+<li>To respond to questions and provide customer support.</li>
+<li>To comply with legal obligations and enforce our terms.</li>
+</ul>
+<h3>How we share information</h3>
+<p>We share information only as needed to provide the service you asked for, including:</p>
+<ul>
+<li><strong>Service providers and partners:</strong> we may share your request details and contact information with independent home service professionals, contractors, networks, or partners so they can respond to your request or connect with you.</li>
+<li><strong>Service vendors:</strong> we may use vendors to help run our website and communications (for example, hosting, communications, or technology providers), who process information on our behalf.</li>
+<li><strong>Legal and safety reasons:</strong> we may disclose information if required by law or to protect rights, safety, and the security of our services.</li>
+</ul>
+<p>We do not sell your personal information in the ordinary sense of exchanging it for money. How third parties handle information they receive may be governed by their own policies.</p>
+<h3>Cookies and similar technologies</h3>
+<p>We and our vendors may use cookies or similar technologies for basic site functionality, performance, and to understand how the site is used. You can control cookies through your browser settings.</p>
+<h3>Data retention and security</h3>
+<p>We keep information as long as reasonably necessary to fulfill your request, operate our services, resolve issues, and meet legal requirements. We take reasonable measures to protect information, but no method of transmission or storage is completely secure.</p>
+<h3>Your choices</h3>
+<p>You may choose not to provide certain information, but we may be unable to connect you with a service without it. Depending on where you live, you may have rights to request access to or deletion of certain personal information. To make a request, contact us using the information below.</p>
+<h3>Children’s privacy</h3>
+<p>Our services are not directed to children under 13, and we do not knowingly collect personal information from children under 13.</p>
+<h3>Changes to this policy</h3>
+<p>We may update this Privacy Policy from time to time. We will post the updated version on this page with a revised “Last updated” date.</p>
+<div class="card">
+<h3 style="margin-top:0">Contact us</h3>
+<p>If you have questions about this Privacy Policy or your information, contact:</p>
+<p><strong>Top Shield Home Services</strong><br/>6920 S Cimarron Rd, Suite 100<br/>Las Vegas, NV 89113, USA</p>
+</div>
+</div></details><details id="aj-terms"><summary>Terms of Service</summary><p class="lede">These Terms of Service govern your use of the Top Shield Home Services website and related features. Please read them carefully.</p><p style="margin-top:12px;font-size:14px;color:var(--text-2)">Last updated: November 16, 2026</p><div class="wrap">
+<p>By accessing or using Top Shield Home Services (the "Service"), you agree to these Terms. If you do not agree, please do not use the Service.</p>
+<h3>What Top Shield Home Services provides</h3>
+<p>Top Shield Home Services helps homeowners find home service categories and contact independent service providers or partners directly through the phone numbers displayed on our website.</p>
+<p><strong>Top Shield Home Services is not a home services contractor.</strong> Any work, estimates, pricing, scheduling, warranties, or services are provided by independent third-party professionals or companies, not by Top Shield Home Services, unless explicitly stated otherwise.</p>
+<h3>Service information and contact</h3>
+<ul>
+<li>Website descriptions are provided for general information only and are not professional, legal, safety, or licensed trade advice.</li>
+<li>You are responsible for confirming important details (including pricing, availability, licensing, and scope of work) directly with the service provider when you call.</li>
+<li>In an emergency or dangerous situation, contact emergency services or a qualified professional immediately.</li>
+</ul>
+<h3>Your responsibilities</h3>
+<ul>
+<li>Provide accurate information when using the Service and when requesting to be contacted or connected with a provider.</li>
+<li>Use the Service only for lawful purposes and do not misuse, disrupt, or attempt to gain unauthorized access to the Service.</li>
+<li>Do not submit content that is unlawful, abusive, or infringes on others’ rights.</li>
+</ul>
+<h3>Third-party services and providers</h3>
+<p>We may connect you with or display contact options for independent providers, networks, or partners. We do not control and are not responsible for their work, conduct, availability, pricing, or communications. Your interactions with third parties are between you and them, and may be subject to their own terms and policies.</p>
+<h3>No guarantees</h3>
+<p>The Service is provided on an “as is” and “as available” basis. We do not guarantee that you will be matched with a provider, that a provider will accept or respond to a request, or that the Service will be uninterrupted or error-free.</p>
+<h3>Limitation of liability</h3>
+<p>To the fullest extent permitted by law, Top Shield Home Services and its affiliates, officers, employees, and partners will not be liable for indirect, incidental, special, consequential, or punitive damages, or for any loss arising from your use of the Service or from services performed by third-party providers. Our total liability for any claim related to the Service will not exceed the amount you paid us, if any, to use the Service.</p>
+<h3>Indemnification</h3>
+<p>You agree to indemnify and hold harmless Top Shield Home Services from claims, damages, and expenses arising from your use of the Service, your violation of these Terms, or your interactions with third-party providers.</p>
+<h3>Changes to the Service or Terms</h3>
+<p>We may modify or discontinue the Service at any time. We may update these Terms from time to time by posting a revised version with an updated “Last updated” date. Continued use of the Service after changes means you accept the updated Terms.</p>
+<h3>Governing law</h3>
+<p>These Terms are governed by the laws of the State of Nevada, without regard to conflict of law principles, except where applicable law requires otherwise.</p>
+<div class="card">
+<h3 style="margin-top:0">Contact us</h3>
+<p>If you have questions about these Terms, contact:</p>
+<p><strong>Top Shield Home Services</strong><br/>6920 S Cimarron Rd, Suite 100<br/>Las Vegas, NV 89113, USA</p>
+</div>
+</div></details></div></div>
+</footer>
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+<!-- Cost calculator data (generated by generate-cost.js) -->
+<!--COSTDATA-->
+<script id="costData" type="application/json">{"services":[{"s":"plumber","n":"Plumbing","r":95,"u":"hour","up":"hours","d":2,"m":120},{"s":"electrician","n":"Electrical","r":95,"u":"hour","up":"hours","d":2,"m":110},{"s":"hvac","n":"HVAC","r":110,"u":"hour","up":"hours","d":2,"m":130},{"s":"garage-door","n":"Garage Door","r":90,"u":"hour","up":"hours","d":1,"m":100},{"s":"water-damage-restoration","n":"Water Damage Restoration","r":110,"u":"hour","up":"hours","d":4,"m":250},{"s":"appliance-repair","n":"Appliance Repair","r":95,"u":"hour","up":"hours","d":1,"m":100},{"s":"pest-control","n":"Pest Control","r":120,"u":"treatment","up":"treatments","d":4,"m":100}],"cities":[{"s":"new-york-ny","n":"New York, NY","i":1.45},{"s":"los-angeles-ca","n":"Los Angeles, CA","i":1.3},{"s":"chicago-il","n":"Chicago, IL","i":1.15},{"s":"houston-tx","n":"Houston, TX","i":0.95},{"s":"phoenix-az","n":"Phoenix, AZ","i":0.98},{"s":"philadelphia-pa","n":"Philadelphia, PA","i":1.12},{"s":"san-antonio-tx","n":"San Antonio, TX","i":0.92},{"s":"san-diego-ca","n":"San Diego, CA","i":1.28},{"s":"dallas-tx","n":"Dallas, TX","i":0.98},{"s":"san-jose-ca","n":"San Jose, CA","i":1.45},{"s":"austin-tx","n":"Austin, TX","i":1.02},{"s":"jacksonville-fl","n":"Jacksonville, FL","i":0.93},{"s":"fort-worth-tx","n":"Fort Worth, TX","i":0.95},{"s":"columbus-oh","n":"Columbus, OH","i":0.98},{"s":"charlotte-nc","n":"Charlotte, NC","i":0.97},{"s":"indianapolis-in","n":"Indianapolis, IN","i":0.95},{"s":"san-francisco-ca","n":"San Francisco, CA","i":1.5},{"s":"seattle-wa","n":"Seattle, WA","i":1.28},{"s":"denver-co","n":"Denver, CO","i":1.08},{"s":"washington-dc","n":"Washington, DC","i":1.22},{"s":"nashville-tn","n":"Nashville, TN","i":1},{"s":"oklahoma-city-ok","n":"Oklahoma City, OK","i":0.88},{"s":"el-paso-tx","n":"El Paso, TX","i":0.85},{"s":"boston-ma","n":"Boston, MA","i":1.3},{"s":"portland-or","n":"Portland, OR","i":1.12},{"s":"las-vegas-nv","n":"Las Vegas, NV","i":1},{"s":"detroit-mi","n":"Detroit, MI","i":0.92},{"s":"memphis-tn","n":"Memphis, TN","i":0.88},{"s":"louisville-ky","n":"Louisville, KY","i":0.9},{"s":"baltimore-md","n":"Baltimore, MD","i":1.05},{"s":"milwaukee-wi","n":"Milwaukee, WI","i":0.98},{"s":"albuquerque-nm","n":"Albuquerque, NM","i":0.88},{"s":"tucson-az","n":"Tucson, AZ","i":0.9},{"s":"fresno-ca","n":"Fresno, CA","i":0.95},{"s":"sacramento-ca","n":"Sacramento, CA","i":1.1},{"s":"kansas-city-mo","n":"Kansas City, MO","i":0.95},{"s":"mesa-az","n":"Mesa, AZ","i":0.98},{"s":"atlanta-ga","n":"Atlanta, GA","i":1.02},{"s":"omaha-ne","n":"Omaha, NE","i":0.92},{"s":"colorado-springs-co","n":"Colorado Springs, CO","i":1},{"s":"raleigh-nc","n":"Raleigh, NC","i":1},{"s":"virginia-beach-va","n":"Virginia Beach, VA","i":0.98},{"s":"long-beach-ca","n":"Long Beach, CA","i":1.3},{"s":"miami-fl","n":"Miami, FL","i":1.1},{"s":"oakland-ca","n":"Oakland, CA","i":1.32},{"s":"minneapolis-mn","n":"Minneapolis, MN","i":1.08},{"s":"tulsa-ok","n":"Tulsa, OK","i":0.88},{"s":"bakersfield-ca","n":"Bakersfield, CA","i":0.95},{"s":"wichita-ks","n":"Wichita, KS","i":0.87},{"s":"arlington-tx","n":"Arlington, TX","i":0.95}]}</script>
+<!--/COSTDATA-->
+<script>
+  (function () {
+    var dataEl = document.getElementById('costData');
+    if (!dataEl) return;
+    var DATA;
+    try { DATA = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    if (!DATA || !DATA.services || !DATA.services.length) return;
+
+    var selS = document.getElementById('ccService');
+    var selC = document.getElementById('ccCity');
+    var qty = document.getElementById('ccQty');
+    var label = document.getElementById('ccQtyLabel');
+    var out = document.getElementById('ccOut');
+    var note = document.getElementById('ccNote');
+
+    if (!selS || !selC || !qty) return;
+
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+    DATA.services.forEach(function (s, i) {
+      var o = document.createElement('option');
+      o.value = i; o.textContent = s.n;
+      selS.appendChild(o);
+    });
+    DATA.cities.forEach(function (c, i) {
+      var o = document.createElement('option');
+      o.value = i; o.textContent = c.n;
+      if (c.s === 'houston-tx') o.selected = true;
+      selC.appendChild(o);
+    });
+
+    function pick() {
+      return {
+        s: DATA.services[parseInt(selS.value, 10) || 0],
+        c: DATA.cities[parseInt(selC.value, 10) || 0]
+      };
+    }
+
+    function compute() {
+      var p = pick();
+      var s = p.s, c = p.c;
+      var q = parseFloat(qty.value);
+      if (!isFinite(q) || q <= 0) q = 1;
+      var rate = s.r * c.i;
+      var base = q * rate;
+      if (base < s.m * c.i) base = s.m * c.i;
+      out.textContent = fmt(base * 0.85) + ' - ' + fmt(base * 1.15);
+      note.textContent = 'Estimated for ' + q + ' ' + (q === 1 ? s.u : s.up) + ' in ' + c.n + '.';
+
+    }
+
+    function onService() {
+      var s = pick().s;
+      label.textContent = s.up.charAt(0).toUpperCase() + s.up.slice(1) + ' needed';
+      qty.value = s.d;
+      compute();
+    }
+
+    selS.addEventListener('change', onService);
+    selC.addEventListener('change', compute);
+    qty.addEventListener('input', compute);
+    onService();
+  })();
+  </script>
+<script>document.querySelectorAll('a[href^="#aj-"]').forEach(function(a){a.addEventListener('click', function(){ const e=document.getElementById(a.hash.slice(1)); if(e) e.open=true; });});</script></body>
+</html>
