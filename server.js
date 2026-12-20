@@ -266,6 +266,14 @@ function saveLead(lead) {
   fs.writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2));
 }
 
+// Normalize a caller phone number for Lead Router call attribution.
+function toE164(raw) {
+  const d = String(raw || '').replace(/\D/g, '');
+  if (d.length === 10) return '+1' + d;
+  if (d.length === 11 && d.startsWith('1')) return '+' + d;
+  return String(raw || '').trim().startsWith('+') ? String(raw).trim() : '';
+}
+
 // ---------------------------------------------------------------------------
 // Lead Router — pre-call data write. Called when a chat lead is captured so
 // that if the visitor dials our tracking number, the Lead Router can attach
