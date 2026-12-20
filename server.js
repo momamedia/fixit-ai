@@ -114,9 +114,13 @@ function renderStandaloneLander(config, keys, exactPath, expandTemplate) {
   }
 }
 
+// Keep accepting the existing private configuration path while serving the lowercase URL.
+const directLead = renderStandaloneLander(env.DIRECT_LEAD_LANDER_CONFIG,
+  ['garage', 'hvac', 'electrical', 'plumbing'], '/DirectLead');
+if (directLead) directLead.path = '/directlead';
 const standaloneLanders = [
   renderStandaloneLander(env.STANDALONE_LANDER_CONFIG, allLanderServices),
-  renderStandaloneLander(env.DIRECT_LEAD_LANDER_CONFIG, ['garage', 'hvac', 'electrical', 'plumbing'], '/DirectLead'),
+  directLead,
   renderStandaloneLander(env.TITANS_LANDER_CONFIG, titansServices, '/titans', expandTitansLander),
 ].filter(Boolean);
 const PORT = parseInt(env.PORT || process.env.PORT || '3000', 10);
@@ -627,6 +631,14 @@ const MIME = {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+
+    if (directLead && req.headers.host === directLead.host && url.pathname === '/DirectLead' &&
+        (req.method === 'GET' || req.method === 'HEAD')) {
+      addSecurityHeaders(res);
+      res.writeHead(301, { Location: directLead.path + url.search, 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end();
+      return;
+    }
 
     // This optional page has no public navigation or sitemap entry.
     const lander = standaloneLanders.find(entry => url.pathname === entry.path && req.headers.host === entry.host);
