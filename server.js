@@ -39,16 +39,38 @@ function loadEnv() {
 }
 
 const env = loadEnv();
-const standaloneLander = (() => {
-  if (!env.STANDALONE_LANDER_CONFIG) return null;
+const landerServices = {
+  garage: 'garage-door', water: 'water-damage-restoration', hvac: 'hvac',
+  electrical: 'electrician', pest: 'pest-control', appliance: 'appliance-repair', plumbing: 'plumber',
+};
+const allLanderServices = Object.keys(landerServices);
+
+function renderStandaloneLander(config, keys, exactPath) {
+  if (!config) return null;
   try {
-    const { host, path: route, phones } = JSON.parse(env.STANDALONE_LANDER_CONFIG);
-    const keys = ['garage','water','hvac','electrical','pest','appliance','plumbing'];
+    const { host, path: route, phones } = JSON.parse(config);
     if (host !== 'topshieldhome.com' || typeof route !== 'string' ||
-        !/^\/[A-Z][A-Z0-9]{1,20}$/.test(route) || !phones ||
+        (exactPath ? route !== exactPath : !/^\/[A-Z][A-Z0-9]{1,20}$/.test(route)) || !phones ||
         !keys.every(k => typeof phones[k] === 'string' && /^\+1[0-9]{10}$/.test(phones[k])) ||
         new Set(keys.map(k => phones[k])).size !== keys.length) return null;
     let html = fs.readFileSync(path.join(ROOT, 'standalone-lander.html'), 'utf8');
+    if (keys.length !== allLanderServices.length) {
+      for (const k of allLanderServices.filter(k => !keys.includes(k))) {
+        const card = new RegExp(`<div class="svc callable il ${k}" id="call-${k}">(?:(?!<div class="svc callable)[\\s\\S])*?%%DISPLAY_${k}%%</a></div>`);
+        const footer = new RegExp(`<li><a href="#call-${k}">[^<]*</a></li>`);
+        if (!card.test(html) || !footer.test(html)) return null;
+        html = html.replace(card, '').replace(footer, '');
+      }
+      const costBlock = /(<script id="costData" type="application\/json">)([^<]*)(<\/script>)/;
+      if (!costBlock.test(html)) return null;
+      html = html.replace(costBlock, (_, start, json, end) => {
+        const data = JSON.parse(json);
+        const slugs = new Set(keys.map(k => landerServices[k]));
+        data.services = data.services.filter(item => slugs.has(item.s));
+        if (new Set(data.services.map(item => item.s)).size !== keys.length) throw new Error('Incomplete service calculator');
+        return start + JSON.stringify(data).replaceAll('<', '\\u003c') + end;
+      });
+    }
     for (const k of keys) {
       const n = phones[k];
       const label = `(${n.slice(2, 5)}) ${n.slice(5, 8)}-${n.slice(8)}`;
@@ -60,7 +82,12 @@ const standaloneLander = (() => {
     console.warn('Standalone landing page disabled: invalid configuration or missing template.');
     return null;
   }
-})();
+}
+
+const standaloneLanders = [
+  renderStandaloneLander(env.STANDALONE_LANDER_CONFIG, allLanderServices),
+  renderStandaloneLander(env.DIRECT_LEAD_LANDER_CONFIG, ['garage', 'hvac', 'electrical', 'plumbing'], '/DirectLead'),
+].filter(Boolean);
 const PORT = parseInt(env.PORT || process.env.PORT || '3000', 10);
 
 const CFG = {
@@ -950,9 +977,8 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
 
     // This optional page has no public navigation or sitemap entry.
-    const lander = standaloneLander;
-    if (lander && url.pathname === lander.path && req.headers.host === lander.host &&
-        (req.method === 'GET' || req.method === 'HEAD')) {
+    const lander = standaloneLanders.find(entry => url.pathname === entry.path && req.headers.host === entry.host);
+    if (lander && (req.method === 'GET' || req.method === 'HEAD')) {
       const data = lander.data;
       addSecurityHeaders(res);
       res.writeHead(200, {
