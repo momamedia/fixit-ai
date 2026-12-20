@@ -45,7 +45,35 @@ const landerServices = {
 };
 const allLanderServices = Object.keys(landerServices);
 
-function renderStandaloneLander(config, keys, exactPath) {
+// TITANS shares the standalone layout, with the full set of homepage services.
+const titansServices = ['garage', 'water', 'locksmith', 'hvac', 'electrical', 'windows',
+  'pest', 'roofing', 'siding', 'toilet', 'appliance', 'plumbing'];
+const costBlock = /(<script id="costData" type="application\/json">)([^<]*)(<\/script>)/;
+
+function expandTitansLander(html) {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const cards = [];
+  const links = [];
+  for (const k of titansServices) {
+    const card = new RegExp(`<div class="svc callable il ${k}">\\s*(<div class="svc-photo">.*?</div><div class="icon">.*?</div>)<h3><a[^>]*>([^<]+)</a></h3>(?:<span class="flag">[^<]*</span>)?(<p>[^<]*</p>)`);
+    const match = home.match(card);
+    if (!match) throw new Error('Missing TITANS service card');
+    const [, photoAndIcon, title, description] = match;
+    cards.push(`<div class="svc callable il ${k}" id="call-${k}">${photoAndIcon}<h3>${title}</h3>${description}<a aria-label="Call ${title} at %%DISPLAY_${k}%%" class="svc-call" href="tel:%%PHONE_${k}%%">Call %%DISPLAY_${k}%%</a></div>`);
+    links.push(`<li><a href="#call-${k}">${title}</a></li>`);
+  }
+  const grid = /<div class="svc callable il garage" id="call-garage">[\s\S]*?%%DISPLAY_plumbing%%<\/a><\/div>/;
+  const footer = /<li><a href="#call-garage">[\s\S]*?<li><a href="#call-plumbing">[^<]*<\/a><\/li>/;
+  const costs = home.match(costBlock);
+  if (!grid.test(html) || !footer.test(html) || !costBlock.test(html) ||
+      !costs || JSON.parse(costs[2]).services.length !== titansServices.length) {
+    throw new Error('Incomplete TITANS template');
+  }
+  return html.replace(grid, () => cards.join('\n')).replace(footer, () => links.join(''))
+    .replace(costBlock, () => costs[0]);
+}
+
+function renderStandaloneLander(config, keys, exactPath, expandTemplate) {
   if (!config) return null;
   try {
     const { host, path: route, phones } = JSON.parse(config);
@@ -54,14 +82,15 @@ function renderStandaloneLander(config, keys, exactPath) {
         !keys.every(k => typeof phones[k] === 'string' && /^\+1[0-9]{10}$/.test(phones[k])) ||
         new Set(keys.map(k => phones[k])).size !== keys.length) return null;
     let html = fs.readFileSync(path.join(ROOT, 'standalone-lander.html'), 'utf8');
-    if (keys.length !== allLanderServices.length) {
+    if (expandTemplate) {
+      html = expandTemplate(html);
+    } else if (keys.length !== allLanderServices.length) {
       for (const k of allLanderServices.filter(k => !keys.includes(k))) {
         const card = new RegExp(`<div class="svc callable il ${k}" id="call-${k}">(?:(?!<div class="svc callable)[\\s\\S])*?%%DISPLAY_${k}%%</a></div>`);
         const footer = new RegExp(`<li><a href="#call-${k}">[^<]*</a></li>`);
         if (!card.test(html) || !footer.test(html)) return null;
         html = html.replace(card, '').replace(footer, '');
       }
-      const costBlock = /(<script id="costData" type="application\/json">)([^<]*)(<\/script>)/;
       if (!costBlock.test(html)) return null;
       html = html.replace(costBlock, (_, start, json, end) => {
         const data = JSON.parse(json);
@@ -87,6 +116,7 @@ function renderStandaloneLander(config, keys, exactPath) {
 const standaloneLanders = [
   renderStandaloneLander(env.STANDALONE_LANDER_CONFIG, allLanderServices),
   renderStandaloneLander(env.DIRECT_LEAD_LANDER_CONFIG, ['garage', 'hvac', 'electrical', 'plumbing'], '/DirectLead'),
+  renderStandaloneLander(env.TITANS_LANDER_CONFIG, titansServices, '/titans', expandTitansLander),
 ].filter(Boolean);
 const PORT = parseInt(env.PORT || process.env.PORT || '3000', 10);
 
