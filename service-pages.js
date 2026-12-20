@@ -61,7 +61,7 @@ const SERVICES = [
     'Compare window replacement options, from replacing an insert to removing the existing frame.',
     'Tell the installer how many openings you have and whether frames are damaged or leaking. Ask whether quotes cover labor, trim, disposal, permits and warranties. Compare the same frame and glazing options across quotes.',
     'Searching for replacement windows near me?', 'Confirm installation is included and ask which products and opening types the installer handles in your ZIP code. An exact price may need measurements.'],
-  ['gutters', 'Gutter Installation & Cleaning', 'gutter-services', 'gutters', null,
+  ['gutters', 'Gutter Installation & Cleaning', 'gutter-services', 'gutters', ['gutters', 'Gutter Services', 'Rain gutter along the edge of a shingled roof'],
     'Compare gutter installation and what to ask a gutter cleaning service about downspouts and drainage.',
     'For an installation quote, note the number of stories, approximate gutter length and any pooling around the foundation. Ask a gutter cleaning service whether it clears and tests downspouts and removes debris from the property.',
     'Do I need gutter cleaning or new gutters?', 'A pro can check for clogs, leaking joints, loose sections or damage. Ask for a clear scope before paying for a replacement.'],
@@ -100,7 +100,7 @@ function renderService(row, phone, imageAlt) {
   const [slug, title, cost, guide, photo, summary, tips, question, answer] = row;
   const photosrc = photo ? `/images/services/card-photos/${photo[0]}.jpg` : null;
   return shell(urlFor(row), title, summary,
-    `<section class="hero"><div class="wrap hero-grid${photo ? ' with-photo' : ''}"><div><div class="eyebrow"><a href="/">Home</a> · <a href="${HUB}">Home Services</a></div><h1>${esc(title)}</h1><p class="lede">${esc(summary)}</p>${phone? `<a class="btn" href="tel:${esc(phone.e164)}">Call ${esc(phone.display)}</a>` : '<a class="btn" href="#cost-guides">See cost guides</a>'}</div>${photosrc?`<img src="${photosrc}" alt="${esc(imageAlt)}" width="440" height="330">`:''}</div></section>`,
+    `<section class="hero"><div class="wrap hero-grid${photo ? ' with-photo' : ''}"><div><div class="eyebrow"><a href="/">Home</a> · <a href="${HUB}">Home Services</a></div><h1>${esc(title)}</h1><p class="lede">${esc(summary)}</p>${phone? `<a class="btn" href="tel:${esc(phone.e164)}">Call ${esc(phone.display)}</a>` : '<a class="btn" href="#cost-guides">See cost guides</a>'}</div>${photosrc?`<img src="${photosrc}" alt="${esc(imageAlt || photo[2] || '')}" width="440" height="330">`:''}</div></section>`,
     `<div class="copy"><section aria-labelledby="scope"><h2 id="scope">What to ask before you hire</h2><p>${esc(tips)}</p></section>
     <section class="section" aria-labelledby="local"><h2 id="local">${esc(question)}</h2><p>${esc(answer)}</p></section>
     <section class="service-panel" id="cost-guides"><h2>Cost estimates and guides</h2><p>These are planning estimates, not provider quotes or promises of availability.</p><ul>${marketExamples.map(([city,name])=>`<li><a href="/cost/${cost}-cost-in-${city}.html">${esc(title)} costs in ${esc(name)}</a></li>`).join('')}<li><a href="/cost/index.html">Browse cost guides by city</a></li>${guide?`<li><a href="/guides/${guide}/index.html">Browse related how-to guides</a></li>`:''}</ul></section>

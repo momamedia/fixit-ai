@@ -707,6 +707,7 @@ const server = http.createServer(async (req, res) => {
       '/images/services/card-photos/appliance-repair.jpg',
       '/images/services/card-photos/electrical.jpg',
       '/images/services/card-photos/garage-door.jpg',
+      '/images/services/card-photos/gutters.jpg',
       '/images/services/card-photos/hvac.jpg',
       '/images/services/card-photos/locksmith.jpg',
       '/images/services/card-photos/pest-control.jpg',
