@@ -47,7 +47,7 @@ const allLanderServices = Object.keys(landerServices);
 
 // TITANS shares the standalone layout, with the full set of homepage services.
 const titansServices = ['garage', 'water', 'locksmith', 'hvac', 'electrical', 'windows',
-  'pest', 'roofing', 'siding', 'toilet', 'appliance', 'plumbing'];
+  'pest', 'roofing', 'gutters', 'siding', 'toilet', 'appliance', 'plumbing'];
 const costBlock = /(<script id="costData" type="application\/json">)([^<]*)(<\/script>)/;
 
 function expandTitansLander(html) {
@@ -64,9 +64,10 @@ function expandTitansLander(html) {
   }
   const grid = /<div class="svc callable il garage" id="call-garage">[\s\S]*?%%DISPLAY_plumbing%%<\/a><\/div>/;
   const footer = /<li><a href="#call-garage">[\s\S]*?<li><a href="#call-plumbing">[^<]*<\/a><\/li>/;
+  // Keep the existing calculator options; Gutter Services links to its own cost guides.
   const costs = home.match(costBlock);
   if (!grid.test(html) || !footer.test(html) || !costBlock.test(html) ||
-      !costs || JSON.parse(costs[2]).services.length !== titansServices.length) {
+      !costs || JSON.parse(costs[2]).services.length !== titansServices.length - 1) {
     throw new Error('Incomplete TITANS template');
   }
   return html.replace(grid, () => cards.join('\n')).replace(footer, () => links.join(''))
@@ -129,67 +130,6 @@ const CFG = {
   leadrouterEndpoint: (env.LEADROUTER_BASE_URL || 'https://theleadrouter.com').replace(/\/+$/, ''),
   leadrouterKey: env.LEADROUTER_API_KEY || '',
 };
-
-// Dynamic Number Insertion (DNI): per-service campaign spec tokens used to mint a
-// unique per-visitor tracking number (Lead Router public impressions endpoint).
-const SERVICE_DNI_SPEC = {
-  'Window Installation':      'a45edd28-3fba-48a3-a35f-918a7cfb2355',
-  'HVAC Installation':        'f16a516e-f8ac-485b-a6f7-f9051296ea32',
-  'Plumbing':                 '4fb20651-3798-4b77-a619-6568e73add87',
-  'Roofing':                  'b86c909a-1ace-4dd9-9b0a-ac875b4cac26',
-  'Appliance Repair':         'eb40a024-2df5-4485-9163-7589269b49ea',
-  'Gutter Services':          'b4a9e675-9512-459b-9835-3b5a04c277d6',
-  'Water Damage Restoration': '2341c2b1-3ae5-478f-84bc-96d7aa4f8330',
-  'Pest Control':             '448ad36a-569a-4c54-8d25-7f38036dc66b',
-  'Electrical & Panels':      '1a1c9ab8-f4c7-4f80-8056-69fff14baea2',
-  'Garage Door Repair':       'e9bec8fa-17a2-44bd-82d7-e2e20fd21790',
-  'Locksmith':                '34dfe33a-6f28-4206-8569-38c0abc43cd4',
-  'Portable Toilet':          '6afb96ec-6904-4047-95fb-6c84c0e2377c',
-  'Siding':                   '526722e5-e322-4a7b-9d2e-b64f897acab9',
-};
-
-// Cache the DNI number per visitor + service for 30 minutes so refreshing an
-// visitor-specific number every few seconds does not mint a new tracking number.
-const DNI_CACHE = new Map();
-const DNI_CACHE_MS = 30 * 60 * 1000;
-
-async function getDniNumber(service, visitorId) {
-  const specToken = SERVICE_DNI_SPEC[service];
-  if (!specToken) return null;
-  const key = service + '|' + (visitorId || '');
-  const hit = DNI_CACHE.get(key);
-  if (hit && Date.now() - hit.at < DNI_CACHE_MS) return hit.value;
-
-  try {
-    const body = JSON.stringify({
-      specToken,
-      visitorId: visitorId || undefined,
-      url: 'https://topshieldhome.com/',
-    });
-    const lr = await fetch(CFG.leadrouterEndpoint + '/api/public/dni/impressions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body,
-    });
-    const txt = await lr.text().catch(() => '');
-    let json = null;
-    try { json = JSON.parse(txt); } catch {}
-    if (!lr.ok || !json || !json.data || !json.data.number) return null;
-    const num = json.data.number;
-    const digits = String(num).replace(/\D/g, '');
-    const value = {
-      e164: num,
-      display: digits.length >= 10
-        ? `(${digits.slice(-10, -7)}) ${digits.slice(-7, -4)}-${digits.slice(-4)}`
-        : num,
-      impressionId: json.data.impressionId || null,
-    };
-    DNI_CACHE.set(key, { at: Date.now(), value });
-    return value;
-  } catch (e) {
-    return null;
-  }
-}
 
 // Business + service phone routing (800Calls numbers clients can dial).
 const BUSINESS = { name: 'Top Shield Home Services' };
@@ -710,70 +650,6 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // API: return the service's assigned direct-dial number.
-    if (url.pathname === '/api/dni') {
-      let service = (url.searchParams.get('service') || '').trim();
-      let visitorId = (url.searchParams.get('visitorId') || '').trim().slice(0, 120);
-      if (req.method === 'POST') {
-        let raw = '';
-        req.on('data', c => { raw += c; if (raw.length > 1e5) req.destroy(); });
-        await new Promise(resolve => req.on('end', resolve));
-        let body = {};
-        try { body = JSON.parse(raw || '{}'); } catch {}
-        service = String(body.service || service).trim();
-        visitorId = String(body.visitorId || visitorId).trim().slice(0, 120);
-      }
-      if (!SERVICE_DNI_SPEC[service]) {
-        addSecurityHeaders(res);
-        res.writeHead(404, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'no_spec_for_service' }));
-        return;
-      }
-      // Rate-limit POST requests like the chat endpoint.
-      if (req.method === 'POST') {
-        const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
-        if (!rateLimit(ip)) {
-          addSecurityHeaders(res);
-          res.writeHead(429, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Too many requests. Please try again shortly.' }));
-          return;
-        }
-      }
-      try {
-        // Serve this service's fixed 800Calls number directly. DNI minting is
-        // disabled in Lead Router, so we hand out the stable business number
-        // instead of trying to mint a fresh visitor number.
-        const staticPhone = SERVICE_PHONES[service];
-        const number = staticPhone
-          ? { e164: staticPhone.e164, display: staticPhone.display, impressionId: null }
-          : await getDniNumber(service, visitorId);
-        if (!number) {
-          addSecurityHeaders(res);
-          res.writeHead(502, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'dni_failed' }));
-          return;
-        }
-        addSecurityHeaders(res);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-          ok: true,
-          e164: number.e164,
-          display: number.display,
-          impressionId: number.impressionId,
-          available: null,
-          reasonCode: null,
-          expiresInSec: null,
-          refreshMs: 0,
-          pingError: null,
-        }));
-      } catch (e) {
-        addSecurityHeaders(res);
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'dni_network' }));
-      }
-      return;
-    }
-
     // API: chat
     if (url.pathname === '/api/chat' && req.method === 'POST') {
       const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'unknown';
@@ -846,7 +722,8 @@ const server = http.createServer(async (req, res) => {
     if ((req.method === 'GET' || req.method === 'HEAD') && pathname.startsWith(servicePages.HUB)) {
       const row = servicePages.byPath.get(pathname);
       if (row || pathname === servicePages.HUB) {
-        const phone = row && row[4] ? getServicePhone(row[4][1]) : null;
+        const callService = row?.[0] === 'gutters' ? 'Gutter Services' : row?.[4]?.[1];
+        const phone = callService ? getServicePhone(callService) : null;
         const data = row ? servicePages.renderService(row, phone, '') : servicePages.renderHub();
         addSecurityHeaders(res);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
