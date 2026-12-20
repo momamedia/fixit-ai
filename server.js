@@ -147,7 +147,8 @@ const SERVICE_DNI_SPEC = {
 const SERVICE_RTB_CAMPAIGN = {
   'Window Installation':      '67974e32-52c3-4793-ba59-6b62929d523d',
   'HVAC Installation':        '6ac998ed-1a55-455a-894b-f4fd599a2015',
-  'Plumbing':                 '0d2f5a93-efb1-4122-8cd4-9e977a58829c',
+  // Plumbing is dial-only. Its Lead Router RTB campaign is archived (ZZZ), so
+// there is no campaignId here and pingCallRtb can never send a ping for it.
   'Roofing':                  '0e06bbab-aa7d-407a-9492-8f868380a0aa',
   'Appliance Repair':         '11436e3b-d50a-4b50-a405-76d7e581e508',
   'Gutter Services':          '640d8cd5-36a5-4f48-860d-8612843793c6',
@@ -1050,7 +1051,8 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         let ping = null;
-        if (phone && req.method === 'POST') {
+        // Dial-only services (no RTB campaign mapped) never ping.
+        if (phone && req.method === 'POST' && SERVICE_RTB_CAMPAIGN[service]) {
           ping = await pingCallRtb(service, { phone, zip, state, visitorId });
         }
         // A live quote is refreshed before it expires. If no buyer is available
